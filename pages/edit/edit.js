@@ -142,11 +142,22 @@ Page({
     this._initialForm = this.formFingerprint()
     }
     this.refreshAmount()
+
+    // 全局键盘高度监听：比 input 上的 bindkeyboardheightchange 更可靠（iOS 部分机型后者可能不触发）
+    var self = this
+    this._kbHandler = function (res) { self.applyKeyboardHeight(Number(res.height) || 0) }
+    if (wx.onKeyboardHeightChange) wx.onKeyboardHeightChange(this._kbHandler)
   },
 
   onShow() { motion.reveal(this) },
   onHide() { motion.cleanup(this) },
-  onUnload() { clearTimeout(this._saveTimer); motion.cleanup(this); this.guardUnsaved(false) },
+  onUnload() {
+    clearTimeout(this._saveTimer)
+    clearTimeout(this._kbFallback)
+    if (wx.offKeyboardHeightChange && this._kbHandler) wx.offKeyboardHeightChange(this._kbHandler)
+    motion.cleanup(this)
+    this.guardUnsaved(false)
+  },
 
   formFingerprint() {
     return JSON.stringify({
@@ -400,15 +411,34 @@ Page({
     this.guardUnsaved(this.hasUnsavedChanges())
   },
 
-  onNoteFocus() { this.setData({ noteFocused: true }) },
-  onNoteKeyboard(e) {
+  /** 统一处理键盘高度：备注栏已 fixed 于键盘上沿，页面收缩量跟随键盘全量避让 */
+  applyKeyboardHeight(height) {
     if (!this.data.noteFocused) return
-    var height = Number(e.detail.height)
-    if (!isFinite(height) || height < 0) return
-    // 高度只控制避让；旧键盘的关闭事件可能晚于下一次聚焦，不能用它取消焦点。
-    this.setData({ keyboardHeight: Math.min(height, Math.max(0, this.data.pageH - this.data.contentTop - 160)) })
+    if (!isFinite(height) || height < 0) height = 0
+    // 仅防御异常值（键盘高度不可能超过屏幕高度），不设业务钳制
+    if (height > this.data.pageH) height = this.data.pageH
+    this.setData({ keyboardHeight: height })
   },
-  onNoteBlur() { this.setData({ noteFocused: false, keyboardHeight: 0 }) },
+
+  onNoteFocus() {
+    var self = this
+    this.setData({ noteFocused: true })
+    // 兜底：若键盘高度事件 250ms 内未到，用预估值保证备注可见（真实高度到达后会覆盖）
+    clearTimeout(this._kbFallback)
+    this._kbFallback = setTimeout(function () {
+      if (self.data.noteFocused && !self.data.keyboardHeight) {
+        self.setData({ keyboardHeight: Math.round(self.data.pageH * 0.4) })
+      }
+    }, 250)
+  },
+  onNoteKeyboard(e) {
+    clearTimeout(this._kbFallback)
+    this.applyKeyboardHeight(Number(e.detail.height) || 0)
+  },
+  onNoteBlur() {
+    clearTimeout(this._kbFallback)
+    this.setData({ noteFocused: false, keyboardHeight: 0 })
+  },
   finishNote() {
     this.onNoteBlur()
     if (wx.hideKeyboard) wx.hideKeyboard()

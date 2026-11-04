@@ -72,8 +72,8 @@
     </scroll-view>
   </view>
 
-  <!-- 日期、账户和备注固定可见，不随分类列表滚走 -->
-  <view class="entry-meta">
+  <!-- 日期、账户和备注固定可见，不随分类列表滚走；键盘弹出时备注栏悬浮于键盘上沿 -->
+  <view class="entry-meta {{noteFocused ? 'entry-meta-kb' : ''}}" style="{{noteFocused ? 'bottom:' + keyboardHeight + 'px' : ''}}">
     <view class="entry-tools">
       <date-picker wx:if="{{!templateMode}}" value="{{date}}" start="2020-01-01" end="2035-12-31" bindchange="onDateChange">
         <view class="entry-tool" role="button"><text class="entry-tool-value">{{dateLabel}}</text><text class="entry-chevron">⌄</text></view>

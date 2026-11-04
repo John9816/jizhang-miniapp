@@ -93,6 +93,26 @@ test('快速收起后重新编辑备注，旧键盘关闭事件不能取消新�
   assert.equal(p.data.keyboardHeight, 320)
   p.onUnload()
 })
+test('键盘高度全量避让不被钳制，高键盘和异常值均安全处理', () => {
+  const p = page('edit')
+  p.onNoteFocus()
+  // 中文键盘（带候选栏/工具栏）可达 500px+，不能被收缩钳制到露出不全
+  p.applyKeyboardHeight(500)
+  assert.equal(p.data.keyboardHeight, 500)
+  // 接近屏幕高度的键盘也全量避让
+  p.applyKeyboardHeight(650)
+  assert.equal(p.data.keyboardHeight, 650)
+  // 超过屏幕高度的异常值按屏幕高度（pageH=800）兜底
+  p.applyKeyboardHeight(9999)
+  assert.equal(p.data.keyboardHeight, 800)
+  // 负数 / NaN 安全回退为 0
+  p.applyKeyboardHeight(-10)
+  assert.equal(p.data.keyboardHeight, 0)
+  p.applyKeyboardHeight(NaN)
+  assert.equal(p.data.keyboardHeight, 0)
+  p.onNoteBlur()
+  p.onUnload()
+})
 test('长按退格清空金额和计算，不清空备注、分类与账户', () => {
   const p = page('edit')
   p.setData({ note: '早餐', amountInput: '8', calcBase: 1200, calcOp: '+', calcHint: '12.00 +', accountId: 'acc_wechat' })
