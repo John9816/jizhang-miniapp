@@ -5,8 +5,8 @@ Page({
  load(){
   const raw=wx.getStorageSync(KEY)||[];
   const list=raw.map(x=>{
-   const days=Math.ceil((new Date(x.date)-new Date(new Date().toDateString()))/864e5);
-   return {...x,days,urgent:days<=7};
+   const [y,m,dd]=x.date.split('-').map(Number);const days=Math.round((new Date(y,m-1,dd)-new Date(new Date().toDateString()))/864e5);
+   return {...x,days,urgent:days<=7,label:days<0?`已续费/过期 ${-days} 天`:days===0?'今天续费':`还剩 ${days} 天`};
   }).sort((a,b)=>a.days-b.days);
   const total=raw.reduce((s,x)=>s+(parseFloat(x.price)||0),0);
   this.setData({list,total:total.toFixed(2)});

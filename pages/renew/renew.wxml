@@ -14,7 +14,7 @@
   <view class="item" wx:for="{{list}}" wx:key="id">
    <view class="item-main">
     <view class="item-name">{{item.name}}<text wx:if="{{item.price}}"> · ¥{{item.price}}</text></view>
-    <view class="item-sub {{item.urgent?'warn':''}}">{{item.date}} 续费 · 还剩 {{item.days}} 天</view>
+    <view class="item-sub {{item.urgent?'warn':''}}">{{item.date}} 续费 · {{item.label}}</view>
    </view>
    <view class="del" data-id="{{item.id}}" bindtap="del">删除</view>
   </view>

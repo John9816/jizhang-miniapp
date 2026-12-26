@@ -4,8 +4,8 @@ Page({
  onShow(){this.load()},
  load(){
   const list=(wx.getStorageSync(KEY)||[]).map(x=>{
-   const days=Math.ceil((new Date(x.date)-new Date(new Date().toDateString()))/864e5);
-   return {...x,days,urgent:days<=30};
+   const [y,m,dd]=x.date.split('-').map(Number);const days=Math.round((new Date(y,m-1,dd)-new Date(new Date().toDateString()))/864e5);
+   return {...x,days,urgent:days<=30,label:days<0?`已过期 ${-days} 天`:days===0?'今天到期':`还剩 ${days} 天`};
   }).sort((a,b)=>a.days-b.days);
   this.setData({list});
  },
