@@ -1,0 +1,8 @@
+<view class="wrap">
+ <view class="title">补贴查询</view>
+ <view class="sub">上班族容易漏领的钱，先对照一遍。具体标准以当地官方政策为准。</view>
+ <view class="card" wx:for="{{items}}" wx:key="name">
+  <view class="tool-name">{{item.name}}</view>
+  <view class="note" style="font-size:26rpx;color:#5A5344">{{item.desc}}</view>
+ </view>
+</view>

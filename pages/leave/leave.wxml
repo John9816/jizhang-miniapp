@@ -1,0 +1,14 @@
+<view class="wrap">
+ <view class="title">年假拼假计算器</view>
+ <view class="sub">选假期起止，填年假余额，算怎么请最划算。</view>
+ <view class="card">
+  <view class="label">假期开始</view>
+  <picker mode="date" value="{{start}}" bindchange="onStart"><view class="inp" style="line-height:88rpx">{{start}}</view></picker>
+  <view class="label">假期结束</view>
+  <picker mode="date" value="{{end}}" bindchange="onEnd"><view class="inp" style="line-height:88rpx">{{end}}</view></picker>
+  <view class="label">可用年假（天）</view>
+  <input class="inp" type="number" value="{{balance}}" bindinput="onBal"/>
+  <view class="btn" bindtap="calc">算一算</view>
+ </view>
+ <view class="card" wx:if="{{result}}"><view class="result">{{result}}</view></view>
+</view>

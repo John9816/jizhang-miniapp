@@ -1,0 +1,30 @@
+function d(s){const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)}
+function fmt(t){return `${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,'0')}-${String(t.getDate()).padStart(2,'0')}`}
+function isWork(t){const w=t.getDay();return w>=1&&w<=5}
+Page({
+ data:{start:'2027-01-01',end:'2027-01-03',balance:'5',result:''},
+ onStart(e){this.setData({start:e.detail.value})},
+ onEnd(e){this.setData({end:e.detail.value})},
+ onBal(e){this.setData({balance:e.detail.value})},
+ calc(){
+  let s=d(this.data.start),e=d(this.data.end),bal=parseInt(this.data.balance)||0;
+  if(e<s){wx.showToast({title:'结束日期不对',icon:'none'});return}
+  // 向前延伸：跳过周末，用年假填工作日
+  let lines=[],best=null;
+  for(let use=0;use<=bal;use++){
+    let a=new Date(s),b=new Date(e),left=use;
+    // 先向后延伸一半策略：全部向前 / 全部向后取较长
+    let a1=new Date(s),l=left;
+    while(l>0){a1.setDate(a1.getDate()-1);if(isWork(a1))l--}
+    while(!isWork(new Date(a1.getTime()-864e5)))a1.setDate(a1.getDate()-1);
+    let b1=new Date(e);l=left;
+    while(l>0){b1.setDate(b1.getDate()+1);if(isWork(b1))l--}
+    while(!isWork(new Date(b1.getTime()+864e5)))b1.setDate(b1.getDate()+1);
+    let days1=Math.round((e-a1)/864e5)+1,days2=Math.round((b1-s)/864e5)+1;
+    let opt=days1>=days2?{from:a1,to:e,days:days1}:{from:s,to:b1,days:days2};
+    lines.push(`请 ${use} 天 → 连休 ${opt.days} 天（${fmt(opt.from)} 至 ${fmt(opt.to)}）`);
+    if(!best||opt.days>best.days)best={use,...opt};
+  }
+  this.setData({result:`推荐：请 ${best.use} 天年假，连休 ${best.days} 天\n${fmt(best.from)} 至 ${fmt(best.to)}\n\n${lines.join('\n')}\n\n注：按周末双休估算，不含调休补班，以公司排班为准。`});
+ }
+})

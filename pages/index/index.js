@@ -364,7 +364,7 @@ Page({
 
   updateTabBar() {
     var tab = typeof this.getTabBar === 'function' && this.getTabBar()
-    if (tab) tab.setData({ selected: 0, hidden: motion.hasOverlay(this, ['showMore', 'ledgerSheet']) })
+    if (tab) tab.setData({ selected: 2, hidden: motion.hasOverlay(this, ['showMore', 'ledgerSheet']) })
   },
 
   /* ---------------- 账本切换（点顶部账本名） ---------------- */

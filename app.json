@@ -1,5 +1,11 @@
 {
   "pages": [
+    "pages/tools/tools",
+    "pages/leave/leave",
+    "pages/points/points",
+    "pages/tax/tax",
+    "pages/subsidy/subsidy",
+    "pages/renew/renew",
     "pages/index/index",
     "pages/stats/stats",
     "pages/profile/profile",
@@ -21,10 +27,10 @@
     "pages/vip/vip"
   ],
   "window": {
-    "navigationBarBackgroundColor": "#FFF9EE",
+    "navigationBarBackgroundColor": "#F7F3EA",
     "navigationBarTextStyle": "black",
-    "navigationBarTitleText": "记账本",
-    "backgroundColor": "#FFF9EE",
+    "navigationBarTitleText": "省钱工具箱",
+    "backgroundColor": "#F7F3EA",
     "backgroundTextStyle": "dark"
   },
   "tabBar": {
@@ -35,12 +41,12 @@
     "borderStyle": "white",
     "list": [
       {
-        "pagePath": "pages/index/index",
-        "text": "首页"
+        "pagePath": "pages/tools/tools",
+        "text": "工具箱"
       },
       {
-        "pagePath": "pages/stats/stats",
-        "text": "统计"
+        "pagePath": "pages/index/index",
+        "text": "记账"
       },
       {
         "pagePath": "pages/profile/profile",

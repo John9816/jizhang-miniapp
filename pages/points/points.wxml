@@ -1,0 +1,23 @@
+<view class="wrap">
+ <view class="title">积分到期提醒</view>
+ <view class="sub">信用卡、铁路、运营商积分分批到期，记在这里，30天内标红。数据只存本机。</view>
+ <view class="card">
+  <view class="label">积分名称（如：建行龙卡）</view>
+  <input class="inp" value="{{name}}" bindinput="onName" placeholder="名称"/>
+  <view class="label">积分数（可选）</view>
+  <input class="inp" type="number" value="{{amount}}" bindinput="onAmount" placeholder="如 12000"/>
+  <view class="label">到期日期</view>
+  <picker mode="date" value="{{date}}" bindchange="onDate"><view class="inp" style="line-height:88rpx">{{date||'选择日期'}}</view></picker>
+  <view class="btn" bindtap="add">添加</view>
+ </view>
+ <view class="card" wx:if="{{list.length}}">
+  <view class="item" wx:for="{{list}}" wx:key="id">
+   <view class="item-main">
+    <view class="item-name">{{item.name}}<text wx:if="{{item.amount}}"> · {{item.amount}}分</text></view>
+    <view class="item-sub {{item.urgent?'warn':''}}">{{item.date}} 到期 · 还剩 {{item.days}} 天</view>
+   </view>
+   <view class="del" data-id="{{item.id}}" bindtap="del">删除</view>
+  </view>
+ </view>
+ <view class="note">兑换优先级：抵年费/代金券 ＞ 话费流量 ＞ 实物礼品。查到期日以各App「即将过期」栏为准。</view>
+</view>

@@ -1,0 +1,12 @@
+<view class="wrap">
+  <view class="kicker">早一步信息差</view>
+  <view class="title">上班族省钱工具箱</view>
+  <view class="sub">假期、积分、个税、补贴、续费——别人知道但没人告诉你的事，这里算清。</view>
+  <view class="grid">
+    <view class="tool" wx:for="{{tools}}" wx:key="name" data-i="{{index}}" bindtap="go">
+      <view class="tool-name">{{item.name}}</view>
+      <view class="tool-desc">{{item.desc}}</view>
+    </view>
+  </view>
+  <view class="foot">留白 · 省钱 · 不浪费</view>
+</view>

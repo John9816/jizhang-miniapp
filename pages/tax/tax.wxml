@@ -1,0 +1,16 @@
+<view class="wrap">
+ <view class="title">个税 / 年终奖计算器</view>
+ <view class="sub">年终奖有临界点：多发1块，到手可能少几千。先算再谈。</view>
+ <view class="card">
+  <view class="label">年终奖金额（元）</view>
+  <input class="inp" type="digit" value="{{bonus}}" bindinput="onBonus" placeholder="如 40000"/>
+  <view class="label">月薪（元，可选）</view>
+  <input class="inp" type="digit" value="{{salary}}" bindinput="onSalary" placeholder="如 12000"/>
+  <view class="label">每月五险一金个人部分（元）</view>
+  <input class="inp" type="digit" value="{{social}}" bindinput="onSocial" placeholder="如 2500"/>
+  <view class="label">每月专项附加扣除（元）</view>
+  <input class="inp" type="digit" value="{{special}}" bindinput="onSpecial" placeholder="房租/房贷/子女等"/>
+  <view class="btn" bindtap="calc">算一算</view>
+ </view>
+ <view class="card" wx:if="{{result}}"><view class="result">{{result}}</view></view>
+</view>
