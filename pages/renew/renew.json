@@ -1,3 +1,5 @@
 {
-  "navigationBarTitleText": "续费清单"
+  "navigationBarTitleText": "续费清单",
+  "navigationBarBackgroundColor": "#FFFFFF",
+  "backgroundColor": "#F5F7F6"
 }

@@ -1,12 +1,59 @@
 <view class="wrap">
-  <view class="kicker">早一步信息差</view>
-  <view class="title">上班族省钱工具箱</view>
-  <view class="sub">假期、积分、个税、补贴、续费——别人知道但没人告诉你的事，这里算清。</view>
-  <view class="grid">
-    <view class="tool" wx:for="{{tools}}" wx:key="name" data-i="{{index}}" bindtap="go">
-      <view class="tool-name">{{item.name}}</view>
-      <view class="tool-desc">{{item.desc}}</view>
+  <!-- 顶部渐变大卡片：今日省钱提醒 / 到期概览 -->
+  <view class="hero">
+    <view class="hero-kicker">早一步信息差 · {{today}}</view>
+    <view class="hero-title">今日省钱提醒</view>
+    <view class="hero-tip">{{heroTip}}</view>
+    <view class="hero-stats">
+      <view class="hero-stat">
+        <view class="hero-num">{{pointsUrgent}}<text class="unit"> 项</text></view>
+        <view class="hero-label">积分30天内到期</view>
+      </view>
+      <view class="hero-stat">
+        <view class="hero-num">{{renewUrgent}}<text class="unit"> 项</text></view>
+        <view class="hero-label">续费7天内扣款</view>
+      </view>
+      <view class="hero-stat">
+        <view class="hero-num">{{nearestDays}}<text class="unit"> 天</text></view>
+        <view class="hero-label">最近一次到期</view>
+      </view>
     </view>
   </view>
-  <view class="foot">留白 · 省钱 · 不浪费</view>
+
+  <!-- 工具宫格 -->
+  <view class="sec"><view class="sec-title">省钱工具</view><view class="sec-more">全部免费 · 本地计算</view></view>
+  <view class="grid-card">
+    <view class="grid">
+      <view class="tool" wx:for="{{tools}}" wx:key="name" data-i="{{index}}" bindtap="go">
+        <view class="tool-icon" style="background:{{item.bg}}">{{item.icon}}</view>
+        <view class="tool-name">{{item.name}}</view>
+        <view class="tool-desc">{{item.desc}}</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 提醒列表 -->
+  <view class="sec"><view class="sec-title">别漏掉这些钱</view></view>
+  <view class="list-card">
+    <view class="remind" wx:for="{{reminds}}" wx:key="name" data-i="{{index}}" bindtap="goRemind">
+      <view class="remind-icon" style="background:{{item.bg}}">{{item.icon}}</view>
+      <view class="remind-main">
+        <view class="remind-name">{{item.name}}</view>
+        <view class="remind-sub">{{item.sub}}</view>
+      </view>
+      <view class="remind-badge {{item.badgeCls}}">{{item.badge}}</view>
+      <view class="arrow">›</view>
+    </view>
+  </view>
+
+  <!-- 横幅 -->
+  <view class="banner" bindtap="goTax">
+    <view class="banner-icon">🧧</view>
+    <view class="banner-main">
+      <view class="banner-title">年终奖多发 1 块，到手少 2310？</view>
+      <view class="banner-sub">临界点先算清，再和老板谈数 ›</view>
+    </view>
+  </view>
+
+  <view class="foot">上班族省钱工具箱 · 数据只存本机</view>
 </view>

@@ -1,3 +1,5 @@
 {
-  "navigationBarTitleText": "积分提醒"
+  "navigationBarTitleText": "积分提醒",
+  "navigationBarBackgroundColor": "#FFFFFF",
+  "backgroundColor": "#F5F7F6"
 }

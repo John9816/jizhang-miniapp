@@ -1,3 +1,6 @@
 {
-  "navigationBarTitleText": "省钱工具箱"
+  "navigationBarTitleText": "省钱工具箱",
+  "navigationBarBackgroundColor": "#07A85C",
+  "navigationBarTextStyle": "white",
+  "backgroundColor": "#F5F7F6"
 }

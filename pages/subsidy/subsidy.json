@@ -1,3 +1,5 @@
 {
-  "navigationBarTitleText": "补贴查询"
+  "navigationBarTitleText": "补贴查询",
+  "navigationBarBackgroundColor": "#FFFFFF",
+  "backgroundColor": "#F5F7F6"
 }

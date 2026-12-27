@@ -12,17 +12,17 @@ function annualTax(t){
 }
 const CRITICAL=[36000,144000,300000,420000,660000,960000];
 Page({
- data:{bonus:'',salary:'',social:'',special:'',result:''},
+ data:{bonus:'',salary:'',social:'',special:'',result:'',bigLabel:'',bigValue:''},
  onBonus(e){this.setData({bonus:e.detail.value})},
  onSalary(e){this.setData({salary:e.detail.value})},
  onSocial(e){this.setData({social:e.detail.value})},
  onSpecial(e){this.setData({special:e.detail.value})},
  calc(){
-  let lines=[];
+  let lines=[];let bigLabel='',bigValue='';
   const b=parseFloat(this.data.bonus);
   if(b>0){
    const{tax,rate}=bonusTax(b);
-   lines.push(`年终奖 ¥${b}：税率 ${(rate*100).toFixed(0)}%，个税 ¥${tax.toFixed(2)}，到手 ¥${(b-tax).toFixed(2)}`);
+   bigLabel='年终奖到手';bigValue='¥'+(b-tax).toFixed(2);lines.push(`年终奖 ¥${b}：税率 ${(rate*100).toFixed(0)}%，个税 ¥${tax.toFixed(2)}，到手 ¥${(b-tax).toFixed(2)}`);
    for(const c of CRITICAL){
     if(b>c&&b<c*1.2){
      const t0=bonusTax(c),t1=bonusTax(b);
@@ -35,9 +35,9 @@ Page({
   if(s>0){
    const taxable=(s-(parseFloat(this.data.social)||0)-(parseFloat(this.data.special)||0)-5000)*12;
    const{tax,rate}=annualTax(taxable);
-   lines.push(`\n工资年应纳税所得额 ¥${Math.max(taxable,0).toFixed(2)}，全年个税约 ¥${tax.toFixed(2)}，月均 ¥${(tax/12).toFixed(2)}（最高边际税率 ${(rate*100).toFixed(0)}%）`);
+   if(!bigValue){bigLabel='全年个税约';bigValue='¥'+tax.toFixed(2);}lines.push(`\n工资年应纳税所得额 ¥${Math.max(taxable,0).toFixed(2)}，全年个税约 ¥${tax.toFixed(2)}，月均 ¥${(tax/12).toFixed(2)}（最高边际税率 ${(rate*100).toFixed(0)}%）`);
   }
   if(!lines.length){wx.showToast({title:'填年终奖或月薪',icon:'none'});return}
-  this.setData({result:lines.join('\n')+'\n\n注：年终奖单独计税政策以当年官方口径为准；工资按全年均匀估算，未计其他扣除。'});
+  this.setData({bigLabel,bigValue,result:lines.join('\n')+'\n\n注：年终奖单独计税政策以当年官方口径为准；工资按全年均匀估算，未计其他扣除。'});
  }
 })

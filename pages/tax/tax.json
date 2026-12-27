@@ -1,3 +1,5 @@
 {
-  "navigationBarTitleText": "个税计算"
+  "navigationBarTitleText": "个税计算",
+  "navigationBarBackgroundColor": "#FFFFFF",
+  "backgroundColor": "#F5F7F6"
 }

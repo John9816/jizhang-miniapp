@@ -1,6 +1,11 @@
 <view class="wrap">
- <view class="title">个税 / 年终奖计算器</view>
- <view class="sub">年终奖有临界点：多发1块，到手可能少几千。先算再谈。</view>
+ <view class="head">
+  <view class="head-icon" style="background:#EAF1FE">🧮</view>
+  <view class="head-main">
+   <view class="title">个税 / 年终奖计算器</view>
+   <view class="sub">年终奖有临界点：多发1块，到手可能少几千。先算再谈。</view>
+  </view>
+ </view>
  <view class="card">
   <view class="label">年终奖金额（元）</view>
   <input class="inp" type="digit" value="{{bonus}}" bindinput="onBonus" placeholder="如 40000"/>
@@ -12,5 +17,9 @@
   <input class="inp" type="digit" value="{{special}}" bindinput="onSpecial" placeholder="房租/房贷/子女等"/>
   <view class="btn" bindtap="calc">算一算</view>
  </view>
- <view class="card" wx:if="{{result}}"><view class="result">{{result}}</view></view>
+ <view class="result-card" wx:if="{{result}}">
+  <view class="result-label">{{bigLabel}}</view>
+  <view class="big">{{bigValue}}</view>
+  <view class="result">{{result}}</view>
+ </view>
 </view>

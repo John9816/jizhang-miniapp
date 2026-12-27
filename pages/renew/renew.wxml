@@ -1,23 +1,35 @@
 <view class="wrap">
- <view class="title">自动续费清单</view>
- <view class="sub">免费试用、会员订阅记在这里，续费前7天标红。数据只存本机。</view>
+ <view class="head">
+  <view class="head-icon" style="background:#FDECEA">🔁</view>
+  <view class="head-main">
+   <view class="title">自动续费清单</view>
+   <view class="sub">免费试用、会员订阅记在这里，续费前7天标红。数据只存本机。</view>
+  </view>
+ </view>
  <view class="card">
   <view class="label">订阅名称（如：视频会员）</view>
   <input class="inp" value="{{name}}" bindinput="onName" placeholder="名称"/>
   <view class="label">续费金额（元/期，可选）</view>
   <input class="inp" type="digit" value="{{price}}" bindinput="onPrice" placeholder="如 15"/>
   <view class="label">下次续费日期</view>
-  <picker mode="date" value="{{date}}" bindchange="onDate"><view class="inp" style="line-height:88rpx">{{date||'选择日期'}}</view></picker>
-  <view class="btn" bindtap="add">添加</view>
+  <picker mode="date" value="{{date}}" bindchange="onDate"><view class="inp picker-val"><text>{{date||'选择日期'}}</text><text class="arrow">›</text></view></picker>
+  <view class="btn" bindtap="add">＋ 添加订阅</view>
  </view>
+ <view class="sec" wx:if="{{list.length}}"><view class="sec-title">我的订阅</view><view class="sec-more">共 {{list.length}} 项</view></view>
  <view class="card" wx:if="{{list.length}}">
   <view class="item" wx:for="{{list}}" wx:key="id">
    <view class="item-main">
-    <view class="item-name">{{item.name}}<text wx:if="{{item.price}}"> · ¥{{item.price}}</text></view>
-    <view class="item-sub {{item.urgent?'warn':''}}">{{item.date}} 续费 · {{item.label}}</view>
+    <view class="item-name">{{item.name}}<text class="amount" wx:if="{{item.price}}"> · ¥{{item.price}}</text></view>
+    <view class="item-sub">{{item.date}} 续费 · <text class="{{item.urgent?'warn':''}}">{{item.label}}</text></view>
+   </view>
+   <view class="days {{item.urgent?'urgent':''}}">
+    <view class="days-num">{{item.days<0?'过期':item.days}}</view>
+    <view class="days-unit">{{item.days<0?'已续费/过期':'天后扣款'}}</view>
    </view>
    <view class="del" data-id="{{item.id}}" bindtap="del">删除</view>
   </view>
-  <view class="note">清单合计每期 ¥{{total}}。不用了的，提前去原App/支付设置里关自动续费。</view>
+  <view class="total-row"><text>清单合计（每期）</text><text class="total-num">¥{{total}}</text></view>
  </view>
+ <view class="card empty" wx:if="{{!list.length}}"><text class="empty-icon">🔁</text>还没有订阅记录，免费试用先记下来防忘关</view>
+ <view class="note">不用了的，提前去原App/支付设置里关自动续费。</view>
 </view>

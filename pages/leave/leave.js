@@ -2,7 +2,7 @@ function d(s){const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)}
 function fmt(t){return `${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,'0')}-${String(t.getDate()).padStart(2,'0')}`}
 function isWork(t){const w=t.getDay();return w>=1&&w<=5}
 Page({
- data:{start:'2027-01-01',end:'2027-01-03',balance:'5',result:''},
+ data:{start:'2027-01-01',end:'2027-01-03',balance:'5',result:'',bigUse:0,bigDays:0},
  onStart(e){this.setData({start:e.detail.value})},
  onEnd(e){this.setData({end:e.detail.value})},
  onBal(e){this.setData({balance:e.detail.value})},
@@ -25,6 +25,6 @@ Page({
     lines.push(`请 ${use} 天 → 连休 ${opt.days} 天（${fmt(opt.from)} 至 ${fmt(opt.to)}）`);
     if(!best||opt.days>best.days)best={use,...opt};
   }
-  this.setData({result:`推荐：请 ${best.use} 天年假，连休 ${best.days} 天\n${fmt(best.from)} 至 ${fmt(best.to)}\n\n${lines.join('\n')}\n\n注：按周末双休估算，不含调休补班，以公司排班为准。`});
+  this.setData({bigUse:best.use,bigDays:best.days,result:`推荐：请 ${best.use} 天年假，连休 ${best.days} 天\n${fmt(best.from)} 至 ${fmt(best.to)}\n\n${lines.join('\n')}\n\n注：按周末双休估算，不含调休补班，以公司排班为准。`});
  }
 })

@@ -27,16 +27,16 @@
     "pages/vip/vip"
   ],
   "window": {
-    "navigationBarBackgroundColor": "#F7F3EA",
+    "navigationBarBackgroundColor": "#FFFFFF",
     "navigationBarTextStyle": "black",
     "navigationBarTitleText": "省钱工具箱",
-    "backgroundColor": "#F7F3EA",
+    "backgroundColor": "#F5F7F6",
     "backgroundTextStyle": "dark"
   },
   "tabBar": {
     "custom": true,
-    "color": "#9A896D",
-    "selectedColor": "#3B2A18",
+    "color": "#9AA5A0",
+    "selectedColor": "#07A85C",
     "backgroundColor": "#FFFFFF",
     "borderStyle": "white",
     "list": [
