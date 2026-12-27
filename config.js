@@ -27,7 +27,16 @@ try {
   // 没有 config.local.js 时忽略
 }
 
-module.exports = {
-  cloud: cloud,
-  vipEnabled: vipEnabled
-}
+// 壁纸配置：remoteBase 填图床/CDN 域名后走远程图（需配 downloadFile 合法域名）；
+  // adUnlock=true 且填激励视频广告位ID后，保存高清图需看完激励视频（流量主开通后开启）。
+  var wallpaper = {
+    remoteBase: '',
+    adUnlock: false,
+    rewardedVideoAdUnitId: ''
+  }
+
+  module.exports = {
+    cloud: cloud,
+    vipEnabled: vipEnabled,
+    wallpaper: wallpaper
+  }

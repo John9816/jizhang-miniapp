@@ -22,7 +22,7 @@ Page({
     ]
   },
   onShow(){
-    const tab=typeof this.getTabBar==="function"&&this.getTabBar();if(tab)tab.setData({selected:0});
+    const tab=typeof this.getTabBar==="function"&&this.getTabBar();if(tab)tab.setData({selected:1});
     const now=new Date();
     const points=(wx.getStorageSync('toolbox_points')||[]).map(x=>daysLeft(x.date));
     const renew=(wx.getStorageSync('toolbox_renew')||[]).map(x=>daysLeft(x.date));

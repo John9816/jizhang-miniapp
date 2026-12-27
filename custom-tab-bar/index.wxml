@@ -1,31 +1,23 @@
 <view class="tabbar" wx:if="{{!hidden}}">
   <view class="tabbar-surface"></view>
-
-  <view class="tab tab-left" bindtap="onTab" data-path="/pages/tools/tools" role="button" aria-label="工具箱" aria-selected="{{selected === 0}}" hover-class="tab-pressed" hover-start-time="0" hover-stay-time="70">
-    <view class="tab-icon-wrap {{selected === 0 ? 'tab-icon-active' : ''}}">
-      <image class="tab-icon" src="/images/ui/home{{selected === 0 ? '-active' : ''}}.png" mode="aspectFit" />
-    </view>
-    <view class="tab-text {{selected === 0 ? 'tab-text-on' : ''}}">工具箱</view>
+  <view class="tab" style="left:0" bindtap="onTab" data-path="/pages/wallpaper/wallpaper" hover-class="tab-pressed">
+    <view class="tab-icon-wrap {{selected===0?'tab-icon-active':''}}"><text class="tab-emoji">🖼️</text></view>
+    <view class="tab-text {{selected===0?'tab-text-on':''}}">壁纸</view>
   </view>
-
-  <view class="tab tab-stats" bindtap="onTab" data-path="/pages/index/index" role="button" aria-label="记账" aria-selected="{{selected === 2}}" hover-class="tab-pressed" hover-start-time="0" hover-stay-time="70">
-    <view class="tab-icon-wrap {{selected === 2 ? 'tab-icon-active' : ''}}">
-      <image class="tab-icon" src="/images/ui/stats{{selected === 2 ? '-active' : ''}}.png" mode="aspectFit" />
-    </view>
-    <view class="tab-text {{selected === 2 ? 'tab-text-on' : ''}}">记账</view>
+  <view class="tab" style="left:20%" bindtap="onTab" data-path="/pages/tools/tools" hover-class="tab-pressed">
+    <view class="tab-icon-wrap {{selected===1?'tab-icon-active':''}}"><text class="tab-emoji">🧰</text></view>
+    <view class="tab-text {{selected===1?'tab-text-on':''}}">工具</view>
   </view>
-
-  <view class="tab tab-profile" bindtap="onTab" data-path="/pages/profile/profile" role="button" aria-label="我的" aria-selected="{{selected === 3}}" hover-class="tab-pressed" hover-start-time="0" hover-stay-time="70">
-    <view class="tab-icon-wrap {{selected === 3 ? 'tab-icon-active' : ''}}">
-      <image class="tab-icon" src="/images/ui/profile{{selected === 3 ? '-active' : ''}}.png" mode="aspectFit" />
-    </view>
-    <view class="tab-text {{selected === 3 ? 'tab-text-on' : ''}}">我的</view>
-  </view>
-
-  <view class="tab-add" bindtap="onAdd" role="button" aria-label="记一笔" hover-class="tab-pressed" hover-start-time="0" hover-stay-time="70">
-    <view class="add-btn">
-      <image class="add-icon" src="/images/ui/plus.png" mode="aspectFit" />
-    </view>
+  <view class="tab-add" bindtap="onAdd" hover-class="tab-pressed">
+    <view class="add-btn"><image class="add-icon" src="/images/ui/plus.png" mode="aspectFit"/></view>
     <view class="add-text">记一笔</view>
+  </view>
+  <view class="tab" style="left:60%" bindtap="onTab" data-path="/pages/index/index" hover-class="tab-pressed">
+    <view class="tab-icon-wrap {{selected===2?'tab-icon-active':''}}"><image class="tab-icon" src="/images/ui/stats{{selected===2?'-active':''}}.png" mode="aspectFit"/></view>
+    <view class="tab-text {{selected===2?'tab-text-on':''}}">记账</view>
+  </view>
+  <view class="tab" style="left:80%" bindtap="onTab" data-path="/pages/profile/profile" hover-class="tab-pressed">
+    <view class="tab-icon-wrap {{selected===3?'tab-icon-active':''}}"><image class="tab-icon" src="/images/ui/profile{{selected===3?'-active':''}}.png" mode="aspectFit"/></view>
+    <view class="tab-text {{selected===3?'tab-text-on':''}}">我的</view>
   </view>
 </view>

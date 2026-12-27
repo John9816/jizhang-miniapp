@@ -1,5 +1,7 @@
 {
   "pages": [
+    "pages/wallpaper/wallpaper",
+    "pages/wallpaper-detail/wallpaper-detail",
     "pages/tools/tools",
     "pages/leave/leave",
     "pages/points/points",
@@ -29,7 +31,7 @@
   "window": {
     "navigationBarBackgroundColor": "#FFFFFF",
     "navigationBarTextStyle": "black",
-    "navigationBarTitleText": "省钱工具箱",
+    "navigationBarTitleText": "每日壁纸",
     "backgroundColor": "#F5F7F6",
     "backgroundTextStyle": "dark"
   },
@@ -41,8 +43,12 @@
     "borderStyle": "white",
     "list": [
       {
+        "pagePath": "pages/wallpaper/wallpaper",
+        "text": "壁纸"
+      },
+      {
         "pagePath": "pages/tools/tools",
-        "text": "工具箱"
+        "text": "工具"
       },
       {
         "pagePath": "pages/index/index",

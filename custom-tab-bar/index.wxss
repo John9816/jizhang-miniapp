@@ -26,7 +26,7 @@
   pointer-events: auto;
   position: absolute;
   bottom: env(safe-area-inset-bottom);
-  width: 25%;
+  width: 20%;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -73,9 +73,9 @@
 .tab-add {
   pointer-events: auto;
   position: absolute;
-  left: 25%;
+  left: 40%;
   bottom: env(safe-area-inset-bottom);
-  width: 25%;
+  width: 20%;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -115,3 +115,5 @@
   font-weight: 600;
   line-height: 1.2;
 }
+
+.tab-emoji{font-size:40rpx;line-height:1}

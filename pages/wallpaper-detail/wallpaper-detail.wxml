@@ -1,0 +1,8 @@
+<view class="page" wx:if="{{item}}">
+  <image class="full" src="{{item.full}}" mode="aspectFill"/>
+  <view class="bar">
+    <view class="info"><view class="title">{{item.title}}</view><view class="sub">长按图片也可保存 · 高清原图</view></view>
+    <view class="btn fav-btn" bindtap="onFav">{{item.fav?'♥ 已收藏':'♡ 收藏'}}</view>
+    <view class="btn save-btn" bindtap="onSave">保存壁纸</view>
+  </view>
+</view>

@@ -1,0 +1,11 @@
+page{background:#111}
+.page{height:100vh;display:flex;flex-direction:column}
+.full{flex:1;width:100%}
+.bar{display:flex;align-items:center;gap:18rpx;padding:26rpx 28rpx calc(26rpx + env(safe-area-inset-bottom));background:#111;color:#fff}
+.info{flex:1;min-width:0}
+.title{font-size:30rpx;font-weight:700}
+.sub{font-size:23rpx;color:#9AA5A0;margin-top:6rpx}
+.btn{padding:22rpx 30rpx;border-radius:999rpx;font-size:27rpx;font-weight:600;flex-shrink:0}
+.btn:active{opacity:.8}
+.fav-btn{background:#262626;color:#fff}
+.save-btn{background:linear-gradient(135deg,#15C97E,#07A85C);color:#fff;box-shadow:0 10rpx 24rpx rgba(7,168,92,.4)}

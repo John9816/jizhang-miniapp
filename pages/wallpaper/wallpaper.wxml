@@ -1,0 +1,25 @@
+<view class="wrap">
+  <view class="hero">
+    <view class="hero-kicker">早一步信息差 · 每日更新</view>
+    <view class="hero-title">今日壁纸</view>
+    <view class="hero-tip">宋式冬至、冬日橘猫，每天9张新图，点开保存到相册</view>
+  </view>
+  <scroll-view class="cats" scroll-x="true" show-scrollbar="false">
+    <view wx:for="{{cats}}" wx:key="id" class="cat {{cat===item.id?'cat-on':''}}" bindtap="onCat" data-id="{{item.id}}">{{item.name}}</view>
+  </scroll-view>
+  <view wx:if="{{empty}}" class="empty">还没有收藏，点开壁纸收藏一张吧</view>
+  <view class="falls">
+    <view class="col">
+      <view wx:for="{{left}}" wx:key="id" class="card" bindtap="onTap" data-id="{{item.id}}">
+        <image class="img" src="{{item.thumb}}" mode="widthFix" lazy-load="true"/>
+        <view class="card-foot"><text class="card-title">{{item.title}}</text><text wx:if="{{item.fav}}" class="fav">♥</text></view>
+      </view>
+    </view>
+    <view class="col">
+      <view wx:for="{{right}}" wx:key="id" class="card" bindtap="onTap" data-id="{{item.id}}">
+        <image class="img" src="{{item.thumb}}" mode="widthFix" lazy-load="true"/>
+        <view class="card-foot"><text class="card-title">{{item.title}}</text><text wx:if="{{item.fav}}" class="fav">♥</text></view>
+      </view>
+    </view>
+  </view>
+</view>
