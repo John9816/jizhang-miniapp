@@ -1,0 +1,24 @@
+page{background:#F5F7F6;color:#1A1F1E;font-size:28rpx}
+.wrap{padding:24rpx 24rpx 60rpx}
+.hero{border-radius:32rpx;padding:36rpx 32rpx;color:#fff;background:linear-gradient(135deg,#15C97E,#07A85C 58%,#059A6B);box-shadow:0 16rpx 36rpx rgba(7,168,92,.28)}
+.hero-kicker{font-size:24rpx;opacity:.85;letter-spacing:2rpx}
+.hero-title{font-size:44rpx;font-weight:700;margin-top:10rpx}
+.hero-tip{font-size:26rpx;opacity:.92;line-height:1.6;margin-top:12rpx}
+.cats{white-space:nowrap;margin:28rpx 0 8rpx}
+.cat{display:inline-block;padding:14rpx 34rpx;margin-right:16rpx;background:#fff;border-radius:999rpx;font-size:27rpx;color:#5A6660;box-shadow:0 4rpx 16rpx rgba(26,31,30,.05)}
+.cat-on{background:#07A85C;color:#fff;font-weight:600}
+.falls{display:flex;gap:20rpx;margin-top:20rpx}
+.col{flex:1;display:flex;flex-direction:column;gap:20rpx}
+.card{background:#fff;border-radius:28rpx;overflow:hidden;box-shadow:0 8rpx 28rpx rgba(26,31,30,.06)}
+.card:active{opacity:.85}
+.img{width:100%;display:block}
+.card-foot{display:flex;justify-content:space-between;align-items:center;padding:18rpx 22rpx}
+.card-title{font-size:25rpx;font-weight:600}
+.fav{color:#F26D1D;font-size:28rpx}
+.empty{text-align:center;color:#9AA5A0;padding:120rpx 0;font-size:27rpx}
+
+.empty{text-align:center;padding:160rpx 60rpx}
+.empty-icon{font-size:96rpx;color:#F26D1D}
+.empty-title{font-size:36rpx;font-weight:600;margin:24rpx 0 12rpx}
+.empty-tip{color:#8A958F;font-size:28rpx}
+.empty-btn{margin:48rpx auto 0;width:320rpx;background:#07A85C;color:#fff;border-radius:999rpx;padding:24rpx 0;font-size:30rpx}

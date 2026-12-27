@@ -1,0 +1,22 @@
+<view class="wrap">
+  <view wx:if="{{empty}}" class="empty">
+    <view class="empty-icon">♥</view>
+    <view class="empty-title">还没有收藏</view>
+    <view class="empty-tip">点开喜欢的壁纸，收藏后在这里慢慢挑</view>
+    <view class="empty-btn" bindtap="onGoWallpaper">去逛壁纸</view>
+  </view>
+  <view class="falls">
+    <view class="col">
+      <view wx:for="{{left}}" wx:key="id" class="card" bindtap="onTap" data-id="{{item.id}}">
+        <image class="img" src="{{item.thumb}}" mode="widthFix" lazy-load="true"/>
+        <view class="card-foot"><text class="card-title">{{item.title}}</text><text class="fav">♥</text></view>
+      </view>
+    </view>
+    <view class="col">
+      <view wx:for="{{right}}" wx:key="id" class="card" bindtap="onTap" data-id="{{item.id}}">
+        <image class="img" src="{{item.thumb}}" mode="widthFix" lazy-load="true"/>
+        <view class="card-foot"><text class="card-title">{{item.title}}</text><text class="fav">♥</text></view>
+      </view>
+    </view>
+  </view>
+</view>

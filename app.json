@@ -3,35 +3,18 @@
     "pages/wallpaper/wallpaper",
     "pages/wallpaper-detail/wallpaper-detail",
     "pages/tools/tools",
+    "pages/favorites/favorites",
     "pages/leave/leave",
     "pages/points/points",
     "pages/tax/tax",
     "pages/subsidy/subsidy",
     "pages/renew/renew",
-    "pages/index/index",
-    "pages/stats/stats",
-    "pages/profile/profile",
-    "pages/settings/settings",
-    "pages/recycle/recycle",
-    "pages/templates/templates",
-    "pages/edit/edit",
-    "pages/detail/detail",
-    "pages/ledger/ledger",
-    "pages/members/members",
-    "pages/budget/budget",
-    "pages/search/search",
-    "pages/assets/assets",
-    "pages/categories/categories",
-    "pages/recurring/recurring",
-    "pages/challenge/challenge",
-    "pages/import/import",
-    "pages/reconcile/reconcile",
-    "pages/vip/vip"
+    "pages/profile/profile"
   ],
   "window": {
     "navigationBarBackgroundColor": "#FFFFFF",
     "navigationBarTextStyle": "black",
-    "navigationBarTitleText": "每日壁纸",
+    "navigationBarTitleText": "早一步壁纸",
     "backgroundColor": "#F5F7F6",
     "backgroundTextStyle": "dark"
   },
@@ -51,8 +34,8 @@
         "text": "工具"
       },
       {
-        "pagePath": "pages/index/index",
-        "text": "记账"
+        "pagePath": "pages/favorites/favorites",
+        "text": "收藏"
       },
       {
         "pagePath": "pages/profile/profile",

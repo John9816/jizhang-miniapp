@@ -11,8 +11,7 @@ Page({
       {name:'积分提醒',desc:'到期前先兑掉',icon:'🎁',bg:'#FFF1E6',path:'/pages/points/points'},
       {name:'个税计算',desc:'年终奖临界点',icon:'🧮',bg:'#EAF1FE',path:'/pages/tax/tax'},
       {name:'补贴查询',desc:'能领的别漏',icon:'💰',bg:'#FFF7E0',path:'/pages/subsidy/subsidy'},
-      {name:'续费清单',desc:'自动续费关掉',icon:'🔁',bg:'#FDECEA',path:'/pages/renew/renew'},
-      {name:'记账本',desc:'聿知记照常可用',icon:'📒',bg:'#F1EAFE',path:'/pages/index/index',tab:true}
+      {name:'续费清单',desc:'自动续费关掉',icon:'🔁',bg:'#FDECEA',path:'/pages/renew/renew'}
     ],
     reminds:[
       {name:'积分快到期了？',sub:'建行2022年那批积分12月31日清零，先查再兑',icon:'🎁',bg:'#FFF1E6',badge:'去记录',badgeCls:'badge-orange',path:'/pages/points/points'},

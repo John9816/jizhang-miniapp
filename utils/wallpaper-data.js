@@ -6,8 +6,7 @@ var CATS = [
   { id: 'all', name: '全部' },
   { id: 'song', name: '宋式' },
   { id: 'cat', name: '橘猫' },
-  { id: 'scene', name: '风景' },
-  { id: 'fav', name: '收藏' }
+  { id: 'scene', name: '风景' }
 ]
 var LOCAL = []
 ;['song','cat','scene'].forEach(function(cat){

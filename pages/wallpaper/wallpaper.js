@@ -14,5 +14,5 @@ Page({
   onCat: function(e){ this.setData({ cat: e.currentTarget.dataset.id }); this.refresh() },
   onTap: function(e){ wx.navigateTo({ url: '/pages/wallpaper-detail/wallpaper-detail?id=' + e.currentTarget.dataset.id }) },
   onPullDownRefresh: function(){ this.refresh(); wx.stopPullDownRefresh() },
-  onShareAppMessage: function(){ return { title: '每日壁纸｜宋式冬至·冬日橘猫', path: '/pages/wallpaper/wallpaper' } }
+  onShareAppMessage: function(){ return { title: '早一步壁纸｜宋式冬至·冬日橘猫', path: '/pages/wallpaper/wallpaper' } }
 })
