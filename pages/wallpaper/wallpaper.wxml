@@ -1,9 +1,9 @@
 <view class="wrap">
   <view class="head">
     <view class="logo"><text class="logo-leaf">🌿</text><text class="logo-text">早一步壁纸</text></view>
-    <view class="search" bindtap="onSearch">🔍</view>
+    <view class="search" bindtap="onSearch" hover-class="hover-scale" hover-stay-time="80">🔍</view>
   </view>
-  <view class="hero" bindtap="onTap" data-id="cat-1">
+  <view class="hero" bindtap="onTap" data-id="cat-1" hover-class="hover-dim" hover-stay-time="80">
     <image class="hero-img" src="/images/wallpaper/cat-1.jpg" mode="aspectFill"/>
     <view class="hero-mask"></view>
     <view class="hero-text">
@@ -13,12 +13,17 @@
     </view>
   </view>
   <scroll-view class="cats" scroll-x="true" show-scrollbar="false">
-    <view wx:for="{{cats}}" wx:key="id" class="cat {{cat===item.id?'cat-on':''}}" bindtap="onCat" data-id="{{item.id}}">{{item.name}}</view>
+    <view wx:for="{{cats}}" wx:key="id" class="cat {{cat===item.id?'cat-on':''}}" hover-class="hover-scale" hover-stay-time="80" bindtap="onCat" data-id="{{item.id}}">{{item.name}}</view>
   </scroll-view>
-  <view wx:if="{{empty}}" class="empty">还没有壁纸，换个分类看看吧</view>
+  <view wx:if="{{empty}}" class="empty">
+    <view class="empty-icon">🌿</view>
+    <view class="empty-title">这个分类还没有壁纸</view>
+    <view class="empty-tip">新图每天更新，先去全部里逛逛</view>
+    <view class="empty-btn" bindtap="onResetCat" hover-class="hover-dim" hover-stay-time="80">看全部壁纸</view>
+  </view>
   <view class="falls">
     <view class="col">
-      <view wx:for="{{left}}" wx:key="id" class="card" bindtap="onTap" data-id="{{item.id}}">
+      <view wx:for="{{left}}" wx:key="id" class="card" hover-class="hover-dim" hover-stay-time="80" bindtap="onTap" data-id="{{item.id}}">
         <image class="img" src="{{item.thumb}}" mode="widthFix" lazy-load="true"/>
         <view class="card-mask"></view>
         <text class="card-title">{{item.title}}</text>
@@ -26,7 +31,7 @@
       </view>
     </view>
     <view class="col">
-      <view wx:for="{{right}}" wx:key="id" class="card" bindtap="onTap" data-id="{{item.id}}">
+      <view wx:for="{{right}}" wx:key="id" class="card" hover-class="hover-dim" hover-stay-time="80" bindtap="onTap" data-id="{{item.id}}">
         <image class="img" src="{{item.thumb}}" mode="widthFix" lazy-load="true"/>
         <view class="card-mask"></view>
         <text class="card-title">{{item.title}}</text>

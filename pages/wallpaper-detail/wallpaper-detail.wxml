@@ -1,11 +1,19 @@
 <view class="page" wx:if="{{item}}">
   <view class="stage">
-    <image class="full" src="{{item.full}}" mode="aspectFill"/>
+    <image class="full {{imgLoaded?'full-on':''}}" src="{{item.full}}" mode="aspectFill" bindload="onImgLoad" binderror="onImgError"/>
+    <view wx:if="{{!imgLoaded && !imgError}}" class="img-loading">壁纸加载中…</view>
+    <view wx:if="{{imgError}}" class="img-loading" bindtap="onRetryImg">图片没加载出来，点这里重试</view>
     <text wx:if="{{item.fav}}" class="fav-badge">♥</text>
   </view>
   <view class="bar">
     <view class="info"><view class="title">{{item.title}}</view><view class="sub">高清原图 · 保存到相册设为壁纸</view></view>
-    <view class="btn fav-btn {{item.fav?'fav-on':''}}" bindtap="onFav">{{item.fav?'♥ 已收藏':'♡ 收藏'}}</view>
-    <view class="btn save-btn" bindtap="onSave">保存壁纸</view>
+    <view class="btn fav-btn {{item.fav?'fav-on':''}}" hover-class="hover-scale" hover-stay-time="80" bindtap="onFav">{{item.fav?'♥ 已收藏':'♡ 收藏'}}</view>
+    <view class="btn save-btn {{saving?'save-off':''}}" hover-class="hover-dim" hover-stay-time="80" bindtap="onSave">{{saving?'保存中…':'保存壁纸'}}</view>
   </view>
+</view>
+<view class="page missing" wx:else>
+  <view class="missing-icon">🌿</view>
+  <view class="missing-title">这张壁纸找不到了</view>
+  <view class="missing-tip">可能已下架，去看看今天的新图</view>
+  <view class="missing-btn" bindtap="onGoHome" hover-class="hover-dim" hover-stay-time="80">回壁纸首页</view>
 </view>

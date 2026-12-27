@@ -1,7 +1,8 @@
 /* 上班族省钱工具箱 v2 —— 爆款工具小程序布局
    白底 + 主色绿 + 橙点缀，统一圆角/阴影/间距（24rpx 边距，28rpx 卡片圆角） */
 page{background:#F5F7F6;color:#1A1F1E;font-size:28rpx}
-.wrap{padding:24rpx 24rpx 60rpx}
+.wrap{padding:24rpx 24rpx calc(60rpx + env(safe-area-inset-bottom))}
+.wrap-tab{padding-bottom:calc(144rpx + env(safe-area-inset-bottom))}/* Tab页避开自定义TabBar */
 
 /* ---------- 页头（工具页） ---------- */
 .head{display:flex;align-items:center;gap:20rpx;padding:16rpx 4rpx 28rpx}
@@ -34,6 +35,8 @@ page{background:#F5F7F6;color:#1A1F1E;font-size:28rpx}
 .grid{display:flex;flex-wrap:wrap}
 .tool{width:33.333%;display:flex;flex-direction:column;align-items:center;padding-bottom:32rpx}
 .tool:active{opacity:.7}
+.tool-pressed .tool-icon{transform:scale(.92)}
+.tool-icon{transition:transform 120ms ease}
 .tool-icon{width:104rpx;height:104rpx;border-radius:30rpx;display:flex;align-items:center;justify-content:center;font-size:52rpx}
 .tool-name{font-size:27rpx;font-weight:600;margin-top:16rpx}
 .tool-desc{font-size:22rpx;color:#9AA5A0;margin-top:6rpx;text-align:center;line-height:1.45;padding:0 8rpx;white-space:pre-line}
@@ -45,7 +48,7 @@ page{background:#F5F7F6;color:#1A1F1E;font-size:28rpx}
 .remind:active{opacity:.7}
 .remind-icon{width:80rpx;height:80rpx;border-radius:24rpx;display:flex;align-items:center;justify-content:center;font-size:40rpx;flex-shrink:0}
 .remind-main{flex:1;min-width:0}
-.remind-name{font-size:29rpx;font-weight:600}
+.remind-name{font-size:29rpx;font-weight:600;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 .remind-sub{font-size:24rpx;color:#8A9490;margin-top:6rpx;line-height:1.5}
 .remind-badge{font-size:22rpx;font-weight:600;padding:8rpx 18rpx;border-radius:999rpx;flex-shrink:0}
 .badge-orange{background:#FFF1E6;color:#F26D1D}
@@ -71,38 +74,47 @@ page{background:#F5F7F6;color:#1A1F1E;font-size:28rpx}
 .picker-val .arrow{font-size:28rpx}
 .btn{background:linear-gradient(135deg,#15C97E,#07A85C);color:#fff;text-align:center;padding:30rpx;border-radius:999rpx;font-size:32rpx;font-weight:700;margin-top:40rpx;box-shadow:0 12rpx 26rpx rgba(7,168,92,.30)}
 .btn:active{opacity:.88}
+.btn-pressed{opacity:.85;transform:scale(.985)}
+.btn{transition:opacity 120ms ease,transform 120ms ease}
 
 /* ---------- 结果 ---------- */
 .result-card{background:linear-gradient(150deg,#0B3D28,#075C38);border-radius:28rpx;padding:36rpx 32rpx;margin-bottom:24rpx;color:#fff;box-shadow:0 16rpx 34rpx rgba(7,92,56,.30)}
 .result-label{font-size:25rpx;opacity:.8}
-.big{font-size:76rpx;font-weight:800;line-height:1.15;margin:10rpx 0 4rpx}
+.big{font-size:68rpx;font-weight:800;line-height:1.15;margin:10rpx 0 4rpx;font-variant-numeric:tabular-nums;word-break:break-all}/* 长金额不溢出 */
 .big .unit{font-size:30rpx;font-weight:600;opacity:.85}
-.result{font-size:28rpx;line-height:1.85;white-space:pre-line;color:#DFF3E8;margin-top:20rpx;padding-top:22rpx;border-top:1rpx solid rgba(255,255,255,.18)}
+.result{font-size:28rpx;line-height:1.85;font-variant-numeric:tabular-nums;white-space:pre-line;color:#DFF3E8;margin-top:20rpx;padding-top:22rpx;border-top:1rpx solid rgba(255,255,255,.18)}
 
 /* ---------- 清单条目 ---------- */
 .item{display:flex;align-items:center;gap:20rpx;padding:26rpx 0;border-bottom:1rpx solid #EFF2F0}
 .item:last-child{border-bottom:none}
 .item-main{flex:1;min-width:0}
-.item-name{font-size:30rpx;font-weight:600}
+.item-name{font-size:30rpx;font-weight:600;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 .item-name .amount{color:#F26D1D}
 .item-sub{font-size:24rpx;color:#8A9490;margin-top:8rpx}
 .days{text-align:center;flex-shrink:0;min-width:104rpx}
 .days-num{font-size:44rpx;font-weight:800;color:#07A85C;line-height:1.1}
 .days-unit{font-size:22rpx;color:#9AA5A0;margin-top:4rpx}
 .days.urgent .days-num{color:#E5483F}
-.del{color:#C4CCC8;font-size:24rpx;padding:12rpx 4rpx 12rpx 12rpx;flex-shrink:0}
+.del{color:#C4CCC8;font-size:24rpx;padding:16rpx 8rpx 16rpx 20rpx;flex-shrink:0;border-radius:14rpx}/* 触控区加大 */
+.del-pressed{background:#FDECEA;color:#E5483F}
 .warn{color:#E5483F;font-weight:600}
 .note{font-size:24rpx;color:#9AA5A0;line-height:1.7;margin-top:20rpx;padding:0 6rpx}
 .total-row{display:flex;justify-content:space-between;align-items:center;padding-top:26rpx;margin-top:4rpx;border-top:1rpx solid #EFF2F0;font-size:27rpx;color:#5C6662}
 .total-num{font-size:40rpx;font-weight:800;color:#F26D1D}
 .empty{text-align:center;padding:56rpx 20rpx;color:#9AA5A0;font-size:26rpx;line-height:1.7}
-.empty-icon{font-size:72rpx;display:block;margin-bottom:16rpx}
+.empty-icon{font-size:72rpx;display:block;margin-bottom:16rpx;line-height:1.2}
 
 /* ---------- 补贴卡片 ---------- */
-.sub-card{background:#fff;border-radius:28rpx;padding:30rpx 28rpx;margin-bottom:22rpx;box-shadow:0 8rpx 28rpx rgba(26,31,30,.05);display:flex;gap:22rpx}
+.sub-card{background:#fff;border-radius:28rpx;padding:30rpx 28rpx;margin-bottom:22rpx;transition:opacity 120ms ease;box-shadow:0 8rpx 28rpx rgba(26,31,30,.05);display:flex;gap:22rpx}
 .sub-icon{width:84rpx;height:84rpx;border-radius:26rpx;display:flex;align-items:center;justify-content:center;font-size:44rpx;flex-shrink:0}
 .sub-main{flex:1;min-width:0}
 .sub-name-row{display:flex;align-items:center;gap:14rpx}
-.sub-name{font-size:31rpx;font-weight:700}
+.sub-name{font-size:31rpx;font-weight:700;line-height:1.35}
 .sub-tag{font-size:21rpx;font-weight:600;padding:5rpx 14rpx;border-radius:999rpx;background:#E6F7EE;color:#07A85C}
 .sub-desc{font-size:26rpx;color:#5C6662;line-height:1.7;margin-top:12rpx}
+
+/* 补贴卡片点击反馈 + 页脚提示 */
+.sub-pressed{opacity:.72}
+.sub-foot{white-space:pre-line;text-align:center;font-size:24rpx;color:#9AA5A0;line-height:1.7;padding:16rpx 24rpx 8rpx}
+.picker-placeholder{color:#B7C0BB}
+.result-tip{font-size:24rpx;color:#9AA5A0;text-align:center;margin-top:8rpx}

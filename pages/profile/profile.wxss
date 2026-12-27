@@ -1,14 +1,15 @@
 .wrap{min-height:100vh;background:#F5F7F6;padding-bottom:160rpx;box-sizing:border-box}
 .hero{background:linear-gradient(135deg,#0BBF6E,#07874B);color:#fff;padding:64rpx 40rpx 72rpx;border-radius:0 0 40rpx 40rpx}
 .hero-title{font-size:52rpx;font-weight:700}
-.hero-tip{font-size:28rpx;opacity:.92;margin-top:16rpx}
+.hero-tip{font-size:28rpx;opacity:.92;margin-top:16rpx;line-height:1.6}
 .card{background:#fff;border-radius:28rpx;margin:-32rpx 24rpx 0;padding:8rpx 32rpx;box-shadow:0 8rpx 28rpx rgba(26,31,30,.06)}
-.row{display:flex;align-items:center;padding:34rpx 0;border-bottom:1rpx solid #EEF2F0;background:#fff;font-size:32rpx;text-align:left;width:100%}
+.row{transition:background-color 120ms ease;display:flex;align-items:center;padding:34rpx 0;border-bottom:1rpx solid #EEF2F0;background:#fff;font-size:32rpx;text-align:left;width:100%}
 .row:last-child{border-bottom:none}
-.row-icon{width:64rpx;text-align:center;font-size:36rpx}
+.row-icon{width:64rpx;height:64rpx;line-height:64rpx;text-align:center;font-size:32rpx;background:#F1F3F0;border-radius:20rpx;margin-right:22rpx;flex-shrink:0}/* 图标等宽等高对齐 */
 .row-name{flex:1;color:#1A1F1E}
 .row-val{color:#9AA5A0;font-size:28rpx}
-.share{margin:0;line-height:1.4}
+.share{margin:0;line-height:1.4;padding-left:0;padding-right:0;border-radius:0}/* button默认内边距清掉与view行对齐 */
 .share::after{border:none}
+.about-copy{display:block;margin-top:14rpx;font-size:25rpx;font-weight:600;color:#4E8A5A}
 .about{margin:32rpx 24rpx;background:#FFF7E0;border-radius:24rpx;padding:32rpx;font-size:28rpx;color:#7A5A12;line-height:1.6}
-.foot{text-align:center;color:#B7C0BB;font-size:24rpx;margin-top:48rpx}
+.foot{text-align:center;color:#B7C0BB;font-size:24rpx;margin-top:48rpx;line-height:1.6;padding:0 40rpx}

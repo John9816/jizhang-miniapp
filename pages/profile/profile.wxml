@@ -4,11 +4,11 @@
     <view class="hero-tip">每天9张新图 · 宋式冬至 / 冬日橘猫 / 冬日风景</view>
   </view>
   <view class="card">
-    <view class="row" bindtap="goFavorites"><text class="row-icon">♥</text><text class="row-name">我的收藏</text><text class="row-val">{{favCount}} 张 ›</text></view>
-    <view class="row" bindtap="goWallpaper"><text class="row-icon">🖼️</text><text class="row-name">今日壁纸</text><text class="row-val">›</text></view>
-    <view class="row" bindtap="goTools"><text class="row-icon">🧰</text><text class="row-name">省钱工具</text><text class="row-val">拼假/积分/个税 ›</text></view>
-    <button class="row share" open-type="share"><text class="row-icon">↗</text><text class="row-name">分享给朋友</text><text class="row-val">›</text></button>
+    <view class="row" hover-class="hover-bg" hover-stay-time="80" bindtap="goFavorites"><text class="row-icon">♥</text><text class="row-name">我的收藏</text><text class="row-val">{{favCount}} 张 ›</text></view>
+    <view class="row" hover-class="hover-bg" hover-stay-time="80" bindtap="goWallpaper"><text class="row-icon">🖼️</text><text class="row-name">今日壁纸</text><text class="row-val">›</text></view>
+    <view class="row" hover-class="hover-bg" hover-stay-time="80" bindtap="goTools"><text class="row-icon">🧰</text><text class="row-name">省钱工具</text><text class="row-val">拼假/积分/个税 ›</text></view>
+    <button class="row share" hover-class="hover-bg" hover-stay-time="80" open-type="share"><text class="row-icon">↗</text><text class="row-name">分享给朋友</text><text class="row-val">›</text></button>
   </view>
-  <view class="about">关注公众号「早一步信息差」，每天一条信息差，壁纸系列同步更新。</view>
+  <view class="about" hover-class="hover-dim" hover-stay-time="80" bindtap="onCopyMp">关注公众号「早一步信息差」，每天一条信息差，壁纸系列同步更新。<text class="about-copy">点这里复制公众号名 ›</text></view>
   <view class="foot">早一步壁纸 · 图片仅供个人壁纸使用</view>
 </view>

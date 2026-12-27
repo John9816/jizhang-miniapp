@@ -32,7 +32,7 @@
   align-items: center;
   justify-content: center;
   height: 112rpx;
-  padding-top: 8rpx;
+  padding-top: 6rpx;
   z-index: 2;
 }
 .tab-left { left: 0; }
@@ -48,7 +48,7 @@
   justify-content: center;
   transition: background-color 180ms ease, transform 100ms ease;
 }
-.tab-icon-active { background: transparent; }
+.tab-icon-active { background: #E7F0E9; }/* 选中态胶囊底，不只靠文字变色 */
 .tab-icon { width: 44rpx; height: 44rpx; display: block; }
 .add-icon {
   width: 48rpx;
@@ -57,7 +57,7 @@
 }
 
 .tab-text {
-  font-size: 20rpx;
+  font-size: 22rpx;
   color: #9AA5A0;
   margin-top: 6rpx;
   line-height: 1.2;
@@ -116,4 +116,6 @@
   line-height: 1.2;
 }
 
-.tab-emoji{font-size:40rpx;line-height:1}
+.tab-emoji{font-size:38rpx;line-height:1;opacity:.55;filter:grayscale(.35)}
+.tab-icon-active .tab-emoji{opacity:1;filter:none}
+.tab-emoji-heart{color:#E85D4D;font-size:36rpx}/* ♥是文本字形，与emoji图标视觉等大 */

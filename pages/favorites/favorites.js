@@ -1,6 +1,6 @@
 var data = require('../../utils/wallpaper-data.js')
 Page({
-  data: { left: [], right: [], empty: true },
+  data: { left: [], right: [], empty: false, count: 0 },/* 初始不闪空状态，onShow刷新后定 */
   onShow: function(){
     var tab = typeof this.getTabBar === 'function' && this.getTabBar()
     if (tab) tab.setData({ selected: 2 })
@@ -9,10 +9,24 @@ Page({
   refresh: function(){
     var items = data.list('fav'), left = [], right = []
     items.forEach(function(it, i){ (i % 2 === 0 ? left : right).push(it) })
-    this.setData({ left: left, right: right, empty: items.length === 0 })
+    this.setData({ left: left, right: right, empty: items.length === 0, count: items.length })
   },
   onTap: function(e){ wx.navigateTo({ url: '/pages/wallpaper-detail/wallpaper-detail?id=' + e.currentTarget.dataset.id }) },
   onGoWallpaper: function(){ wx.switchTab({ url: '/pages/wallpaper/wallpaper' }) },
+  onLongPress: function(e){
+    var self = this, id = e.currentTarget.dataset.id
+    var item = data.byId(id)
+    wx.showModal({
+      title: '取消收藏', content: '把「' + (item ? item.title : '这张壁纸') + '」移出收藏？',
+      confirmText: '取消收藏', confirmColor: '#E5483F',
+      success: function(r){
+        if (!r.confirm) return
+        data.toggleFav(id); self.refresh()
+        wx.showToast({ title: '已取消收藏', icon: 'none', duration: 1300 })
+      }
+    })
+  },
   onPullDownRefresh: function(){ this.refresh(); wx.stopPullDownRefresh() },
-  onShareAppMessage: function(){ return { title: '早一步壁纸｜每天9张新图', path: '/pages/wallpaper/wallpaper' } }
+  onShareAppMessage: function(){ return { title: '我收藏的壁纸都在这｜早一步壁纸，每天9张新图', path: '/pages/wallpaper/wallpaper' } },
+  onShareTimeline: function(){ return { title: '早一步壁纸｜每天9张新图' } }
 })

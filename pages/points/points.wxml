@@ -8,12 +8,12 @@
  </view>
  <view class="card">
   <view class="label">积分名称（如：建行龙卡）</view>
-  <input class="inp" value="{{name}}" bindinput="onName" placeholder="名称"/>
+  <input class="inp" value="{{name}}" bindinput="onName" placeholder="名称" maxlength="20" confirm-type="next"/>
   <view class="label">积分数（可选）</view>
-  <input class="inp" type="number" value="{{amount}}" bindinput="onAmount" placeholder="如 12000"/>
+  <input class="inp" type="number" value="{{amount}}" bindinput="onAmount" placeholder="如 12000" confirm-type="done"/>
   <view class="label">到期日期</view>
-  <picker mode="date" value="{{date}}" bindchange="onDate"><view class="inp picker-val"><text>{{date||'选择日期'}}</text><text class="arrow">›</text></view></picker>
-  <view class="btn" bindtap="add">＋ 添加提醒</view>
+  <picker mode="date" value="{{date}}" bindchange="onDate"><view class="inp picker-val"><text class="{{date?'':'picker-placeholder'}}">{{date||'选择日期'}}</text><text class="arrow">›</text></view></picker>
+  <view class="btn" hover-class="btn-pressed" hover-stay-time="80" bindtap="add">＋ 添加提醒</view>
  </view>
  <view class="sec" wx:if="{{list.length}}"><view class="sec-title">我的积分</view><view class="sec-more">共 {{list.length}} 项</view></view>
  <view class="card" wx:if="{{list.length}}">
@@ -26,7 +26,7 @@
     <view class="days-num">{{item.days<0?'过期':item.days}}</view>
     <view class="days-unit">{{item.days<0?'已过期':'天后到期'}}</view>
    </view>
-   <view class="del" data-id="{{item.id}}" bindtap="del">删除</view>
+   <view class="del" hover-class="del-pressed" hover-stay-time="80" data-id="{{item.id}}" bindtap="del">删除</view>
   </view>
  </view>
  <view class="card empty" wx:if="{{!list.length}}"><text class="empty-icon">🎁</text>还没有记录，先把快到期的积分记下来</view>

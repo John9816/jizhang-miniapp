@@ -8,12 +8,12 @@
  </view>
  <view class="card">
   <view class="label">订阅名称（如：视频会员）</view>
-  <input class="inp" value="{{name}}" bindinput="onName" placeholder="名称"/>
+  <input class="inp" value="{{name}}" bindinput="onName" placeholder="名称" maxlength="20" confirm-type="next"/>
   <view class="label">续费金额（元/期，可选）</view>
-  <input class="inp" type="digit" value="{{price}}" bindinput="onPrice" placeholder="如 15"/>
+  <input class="inp" type="digit" value="{{price}}" bindinput="onPrice" placeholder="如 15" confirm-type="done"/>
   <view class="label">下次续费日期</view>
-  <picker mode="date" value="{{date}}" bindchange="onDate"><view class="inp picker-val"><text>{{date||'选择日期'}}</text><text class="arrow">›</text></view></picker>
-  <view class="btn" bindtap="add">＋ 添加订阅</view>
+  <picker mode="date" value="{{date}}" bindchange="onDate"><view class="inp picker-val"><text class="{{date?'':'picker-placeholder'}}">{{date||'选择日期'}}</text><text class="arrow">›</text></view></picker>
+  <view class="btn" hover-class="btn-pressed" hover-stay-time="80" bindtap="add">＋ 添加订阅</view>
  </view>
  <view class="sec" wx:if="{{list.length}}"><view class="sec-title">我的订阅</view><view class="sec-more">共 {{list.length}} 项</view></view>
  <view class="card" wx:if="{{list.length}}">
@@ -26,7 +26,7 @@
     <view class="days-num">{{item.days<0?'过期':item.days}}</view>
     <view class="days-unit">{{item.days<0?'已续费/过期':'天后扣款'}}</view>
    </view>
-   <view class="del" data-id="{{item.id}}" bindtap="del">删除</view>
+   <view class="del" hover-class="del-pressed" hover-stay-time="80" data-id="{{item.id}}" bindtap="del">删除</view>
   </view>
   <view class="total-row"><text>清单合计（每期）</text><text class="total-num">¥{{total}}</text></view>
  </view>

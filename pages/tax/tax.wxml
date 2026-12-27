@@ -8,18 +8,19 @@
  </view>
  <view class="card">
   <view class="label">年终奖金额（元）</view>
-  <input class="inp" type="digit" value="{{bonus}}" bindinput="onBonus" placeholder="如 40000"/>
+  <input class="inp" type="digit" value="{{bonus}}" bindinput="onBonus" placeholder="如 40000" confirm-type="next"/>
   <view class="label">月薪（元，可选）</view>
-  <input class="inp" type="digit" value="{{salary}}" bindinput="onSalary" placeholder="如 12000"/>
+  <input class="inp" type="digit" value="{{salary}}" bindinput="onSalary" placeholder="如 12000" confirm-type="next"/>
   <view class="label">每月五险一金个人部分（元）</view>
-  <input class="inp" type="digit" value="{{social}}" bindinput="onSocial" placeholder="如 2500"/>
+  <input class="inp" type="digit" value="{{social}}" bindinput="onSocial" placeholder="如 2500" confirm-type="next"/>
   <view class="label">每月专项附加扣除（元）</view>
-  <input class="inp" type="digit" value="{{special}}" bindinput="onSpecial" placeholder="房租/房贷/子女等"/>
-  <view class="btn" bindtap="calc">算一算</view>
+  <input class="inp" type="digit" value="{{special}}" bindinput="onSpecial" placeholder="房租/房贷/子女等" confirm-type="done" bindconfirm="calc"/>
+  <view class="btn" hover-class="btn-pressed" hover-stay-time="80" bindtap="calc">算一算</view>
  </view>
- <view class="result-card" wx:if="{{result}}">
+ <view class="result-card" id="result" wx:if="{{result}}">
   <view class="result-label">{{bigLabel}}</view>
   <view class="big">{{bigValue}}</view>
   <view class="result">{{result}}</view>
  </view>
+ <view class="result-tip" wx:if="{{result}}">改了金额，记得重新算一算</view>
 </view>

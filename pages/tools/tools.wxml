@@ -1,4 +1,4 @@
-<view class="wrap">
+<view class="wrap wrap-tab">
   <!-- 顶部渐变大卡片：今日省钱提醒 / 到期概览 -->
   <view class="hero">
     <view class="hero-kicker">早一步信息差 · {{today}}</view>
@@ -14,7 +14,7 @@
         <view class="hero-label">续费7天内扣款</view>
       </view>
       <view class="hero-stat">
-        <view class="hero-num">{{nearestDays}}<text class="unit"> 天</text></view>
+        <view class="hero-num">{{nearestDays}}<text class="unit" wx:if="{{nearestDays!=='—'}}"> 天</text></view>
         <view class="hero-label">最近一次到期</view>
       </view>
     </view>
@@ -24,7 +24,7 @@
   <view class="sec"><view class="sec-title">省钱工具</view><view class="sec-more">全部免费 · 本地计算</view></view>
   <view class="grid-card">
     <view class="grid">
-      <view class="tool" wx:for="{{tools}}" wx:key="name" data-i="{{index}}" bindtap="go">
+      <view class="tool" wx:for="{{tools}}" wx:key="name" data-i="{{index}}" hover-class="tool-pressed" hover-stay-time="80" bindtap="go">
         <view class="tool-icon" style="background:{{item.bg}}">{{item.icon}}</view>
         <view class="tool-name">{{item.name}}</view>
         <view class="tool-desc">{{item.desc}}</view>
@@ -35,7 +35,7 @@
   <!-- 提醒列表 -->
   <view class="sec"><view class="sec-title">别漏掉这些钱</view></view>
   <view class="list-card">
-    <view class="remind" wx:for="{{reminds}}" wx:key="name" data-i="{{index}}" bindtap="goRemind">
+    <view class="remind" wx:for="{{reminds}}" wx:key="name" data-i="{{index}}" hover-class="hover-dim" hover-stay-time="80" bindtap="goRemind">
       <view class="remind-icon" style="background:{{item.bg}}">{{item.icon}}</view>
       <view class="remind-main">
         <view class="remind-name">{{item.name}}</view>
@@ -47,7 +47,7 @@
   </view>
 
   <!-- 横幅 -->
-  <view class="banner" bindtap="goTax">
+  <view class="banner" hover-class="hover-dim" hover-stay-time="80" bindtap="goTax">
     <view class="banner-icon">🧧</view>
     <view class="banner-main">
       <view class="banner-title">年终奖多发 1 块，到手少 2310？</view>

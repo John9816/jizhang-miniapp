@@ -6,11 +6,13 @@
    <view class="sub">上班族容易漏领的钱，先对照一遍。具体标准以当地官方政策为准。</view>
   </view>
  </view>
- <view class="sub-card" wx:for="{{items}}" wx:key="name">
+ <view class="sub-card" wx:for="{{items}}" wx:key="name" hover-class="sub-pressed" hover-stay-time="80" data-name="{{item.name}}" bindtap="onCopy">
   <view class="sub-icon" style="background:{{item.bg}}">{{item.icon}}</view>
   <view class="sub-main">
    <view class="sub-name-row"><view class="sub-name">{{item.name}}</view><view class="sub-tag">{{item.tag}}</view></view>
    <view class="sub-desc">{{item.desc}}</view>
   </view>
  </view>
+ <view class="sub-foot">点任意一张卡片，复制名称去微信/支付宝搜申领入口
+具体标准、窗口以当地官方政策为准</view>
 </view>

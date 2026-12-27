@@ -395,3 +395,15 @@ button::after { border: 0; }
 .text-income {
   color: var(--income) !important;
 }
+
+/* ============ 早一步壁纸/工具页公共细节 ============ */
+/* 输入框占位文案统一浅灰，避免与已填内容同色 */
+input::placeholder, textarea::placeholder { color: #B7C0BB; }
+/* 通用点击反馈（配合 hover-class 使用，hover-stay-time 建议 80） */
+.hover-dim { opacity: 0.72 !important; }
+.hover-scale { transform: scale(0.97); opacity: 0.92; }
+.hover-bg { background-color: #EEF2F0 !important; }
+/* 图片默认块级，消除行内基线留白 */
+image { display: block; }
+/* 单行省略（卡片标题/列表名） */
+.ellipsis { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }

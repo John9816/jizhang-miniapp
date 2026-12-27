@@ -2,13 +2,15 @@ function d(s){const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)}
 function fmt(t){return `${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,'0')}-${String(t.getDate()).padStart(2,'0')}`}
 function isWork(t){const w=t.getDay();return w>=1&&w<=5}
 Page({
- data:{start:'2027-01-01',end:'2027-01-03',balance:'5',result:'',bigUse:0,bigDays:0},
- onStart(e){this.setData({start:e.detail.value})},
- onEnd(e){this.setData({end:e.detail.value})},
- onBal(e){this.setData({balance:e.detail.value})},
+ data:{start:'',end:'',balance:'5',result:'',bigUse:0,bigDays:0},
+ onLoad(){const t=new Date();const sat=new Date(t);sat.setDate(t.getDate()+((6-t.getDay()+7)%7||7));const sun=new Date(sat);sun.setDate(sat.getDate()+1);this.setData({start:fmt(sat),end:fmt(sun)});},/* 默认下个周末，不写死过期日期 */
+ onStart(e){this.setData({start:e.detail.value,result:''})},/* 改输入清旧结果，防看错 */
+ onEnd(e){this.setData({end:e.detail.value,result:''})},
+ onBal(e){this.setData({balance:e.detail.value,result:''})},
  calc(){
   let s=d(this.data.start),e=d(this.data.end),bal=parseInt(this.data.balance)||0;
-  if(e<s){wx.showToast({title:'结束日期不对',icon:'none'});return}
+  if(e<s){wx.showToast({title:'结束日期不能早于开始',icon:'none'});return}
+  if(this.data.balance!==''&&!(bal>=0)){wx.showToast({title:'年假天数填数字',icon:'none'});return}
   // 向前延伸：跳过周末，用年假填工作日
   let lines=[],best=null;
   for(let use=0;use<=bal;use++){
@@ -25,6 +27,8 @@ Page({
     lines.push(`请 ${use} 天 → 连休 ${opt.days} 天（${fmt(opt.from)} 至 ${fmt(opt.to)}）`);
     if(!best||opt.days>best.days)best={use,...opt};
   }
-  this.setData({bigUse:best.use,bigDays:best.days,result:`推荐：请 ${best.use} 天年假，连休 ${best.days} 天\n${fmt(best.from)} 至 ${fmt(best.to)}\n\n${lines.join('\n')}\n\n注：按周末双休估算，不含调休补班，以公司排班为准。`});
- }
+  this.setData({bigUse:best.use,bigDays:best.days,result:`${fmt(best.from)} 至 ${fmt(best.to)}\n\n${lines.join('\n')}\n\n注：按周末双休估算，不含调休补班，以公司排班为准。`},()=>{wx.pageScrollTo({selector:'#result',duration:300});});/* 大字已说推荐，正文不重复；算完滚到结果 */
+ },
+ onShareAppMessage(){return{title:'拼假计算｜请几天休几天，年假别被清零',path:'/pages/leave/leave'}},
+ onShareTimeline(){return{title:'拼假计算｜请几天休几天'}}
 })

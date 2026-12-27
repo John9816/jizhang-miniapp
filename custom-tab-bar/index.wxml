@@ -9,7 +9,7 @@
     <view class="tab-text {{selected===1?'tab-text-on':''}}">工具</view>
   </view>
   <view class="tab" style="left:50%" bindtap="onTab" data-path="/pages/favorites/favorites" hover-class="tab-pressed">
-    <view class="tab-icon-wrap {{selected===2?'tab-icon-active':''}}"><text class="tab-emoji">♥</text></view>
+    <view class="tab-icon-wrap {{selected===2?'tab-icon-active':''}}"><text class="tab-emoji tab-emoji-heart">♥</text></view>
     <view class="tab-text {{selected===2?'tab-text-on':''}}">收藏</view>
   </view>
   <view class="tab" style="left:75%" bindtap="onTab" data-path="/pages/profile/profile" hover-class="tab-pressed">

@@ -9,5 +9,9 @@ Page({
   goFavorites: function(){ wx.switchTab({ url: '/pages/favorites/favorites' }) },
   goTools: function(){ wx.switchTab({ url: '/pages/tools/tools' }) },
   goWallpaper: function(){ wx.switchTab({ url: '/pages/wallpaper/wallpaper' }) },
-  onShareAppMessage: function(){ return { title: '早一步壁纸｜每天9张新图', path: '/pages/wallpaper/wallpaper' } }
+  onCopyMp: function(){
+    wx.setClipboardData({ data: '早一步信息差', success: function(){ wx.showToast({ title: '已复制，去微信搜公众号', icon: 'none', duration: 1600 }) } })
+  },
+  onShareAppMessage: function(){ return { title: '早一步壁纸｜每天9张新图，宋式冬至·冬日橘猫', path: '/pages/wallpaper/wallpaper' } },
+  onShareTimeline: function(){ return { title: '早一步壁纸｜每天9张新图' } }
 })

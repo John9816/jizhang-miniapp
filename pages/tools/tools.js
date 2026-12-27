@@ -26,8 +26,8 @@ Page({
     const points=(wx.getStorageSync('toolbox_points')||[]).map(x=>daysLeft(x.date));
     const renew=(wx.getStorageSync('toolbox_renew')||[]).map(x=>daysLeft(x.date));
     const all=[...points,...renew].filter(d=>d>=0);
-    const pointsUrgent=points.filter(d=>d<=30).length;
-    const renewUrgent=renew.filter(d=>d<=7).length;
+    const pointsUrgent=points.filter(d=>d>=0&&d<=30).length;/* 已过期的不算快到期 */
+    const renewUrgent=renew.filter(d=>d>=0&&d<=7).length;
     this.setData({
       today:`${now.getMonth()+1}月${now.getDate()}日`,
       pointsUrgent,renewUrgent,
@@ -39,5 +39,7 @@ Page({
   },
   go(e){const t=this.data.tools[e.currentTarget.dataset.i];t.tab?wx.switchTab({url:t.path}):wx.navigateTo({url:t.path})},
   goRemind(e){wx.navigateTo({url:this.data.reminds[e.currentTarget.dataset.i].path})},
-  goTax(){wx.navigateTo({url:'/pages/tax/tax'})}
+  goTax(){wx.navigateTo({url:'/pages/tax/tax'})},
+  onShareAppMessage(){return{title:'上班族省钱工具箱｜拼假·积分·个税·补贴·续费',path:'/pages/tools/tools'}},
+  onShareTimeline(){return{title:'上班族省钱工具箱｜别漏掉这些钱'}}
 })
