@@ -48,7 +48,7 @@
   justify-content: center;
   transition: background-color 180ms ease, transform 100ms ease;
 }
-.tab-icon-active { background: #E6F7EE; }
+.tab-icon-active { background: transparent; }
 .tab-icon { width: 44rpx; height: 44rpx; display: block; }
 .add-icon {
   width: 48rpx;
@@ -65,7 +65,7 @@
 }
 
 .tab-text-on {
-  color: #07A85C;
+  color: #4E8A5A;
   font-weight: 600;
 }
 
@@ -101,7 +101,7 @@
 .add-btn:active {
   transform: scale(0.94);
 }
-.tab-pressed .tab-icon-wrap { transform: scale(0.92); background: #E6F7EE; }
+.tab-pressed .tab-icon-wrap { transform: scale(0.92); background: #F1F3F0; }
 .tab-pressed .add-btn { transform: scale(0.94); box-shadow: 0 4rpx 12rpx rgba(242, 109, 29, 0.28), 0 0 0 8rpx #FFFFFF; }
 @media (prefers-reduced-motion: reduce) {
   .tab-icon-wrap, .tab-text, .add-btn { transition: none; }

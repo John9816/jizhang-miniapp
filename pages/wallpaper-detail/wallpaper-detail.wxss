@@ -1,11 +1,15 @@
-page{background:#111}
-.page{height:100vh;display:flex;flex-direction:column}
-.full{flex:1;width:100%}
-.bar{display:flex;align-items:center;gap:18rpx;padding:26rpx 28rpx calc(26rpx + env(safe-area-inset-bottom));background:#111;color:#fff}
+/* 与首页同一设计语言：白底 / 鼠尾草绿 #4E8A5A / 大圆角卡片 / 胶囊按钮 */
+page{background:#FFFFFF}
+.page{height:100vh;display:flex;flex-direction:column;box-sizing:border-box;padding:16rpx 28rpx 0}
+.stage{position:relative;flex:1;min-height:0;border-radius:32rpx;overflow:hidden;background:#F1F3F0}
+.full{width:100%;height:100%;display:block}
+.fav-badge{position:absolute;top:24rpx;right:24rpx;width:64rpx;height:64rpx;line-height:64rpx;text-align:center;background:rgba(255,255,255,.92);border-radius:50%;color:#E85D4D;font-size:34rpx}
+.bar{display:flex;align-items:center;gap:16rpx;padding:28rpx 4rpx calc(28rpx + env(safe-area-inset-bottom));background:#FFFFFF}
 .info{flex:1;min-width:0}
-.title{font-size:30rpx;font-weight:700}
-.sub{font-size:23rpx;color:#9AA5A0;margin-top:6rpx}
-.btn{padding:22rpx 30rpx;border-radius:999rpx;font-size:27rpx;font-weight:600;flex-shrink:0}
-.btn:active{opacity:.8}
-.fav-btn{background:#262626;color:#fff}
-.save-btn{background:linear-gradient(135deg,#15C97E,#07A85C);color:#fff;box-shadow:0 10rpx 24rpx rgba(7,168,92,.4)}
+.title{font-size:32rpx;font-weight:700;color:#1F2A22}
+.sub{font-size:23rpx;color:#8A948C;margin-top:8rpx}
+.btn{padding:24rpx 34rpx;border-radius:999rpx;font-size:27rpx;font-weight:600;flex-shrink:0}
+.btn:active{opacity:.85}
+.fav-btn{background:#F1F3F0;color:#3C4740}
+.fav-on{background:#E7F0E9;color:#4E8A5A}
+.save-btn{background:#4E8A5A;color:#fff;box-shadow:0 10rpx 24rpx rgba(78,138,90,.32)}

@@ -1,24 +1,36 @@
 <view class="wrap">
-  <view class="hero">
-    <view class="hero-kicker">早一步壁纸 · 每日更新</view>
-    <view class="hero-title">今日壁纸</view>
-    <view class="hero-tip">宋式冬至、冬日橘猫，每天9张新图，点开保存到相册</view>
+  <view class="head">
+    <view class="logo"><text class="logo-leaf">🌿</text><text class="logo-text">早一步壁纸</text></view>
+    <view class="search" bindtap="onSearch">🔍</view>
+  </view>
+  <view class="hero" bindtap="onTap" data-id="cat-1">
+    <image class="hero-img" src="/images/wallpaper/cat-1.jpg" mode="aspectFill"/>
+    <view class="hero-mask"></view>
+    <view class="hero-text">
+      <view class="hero-en">Good Wallpaper</view>
+      <view class="hero-en">Good Mood ♡</view>
+      <view class="hero-tip">今日壁纸 · 每天9张新图</view>
+    </view>
   </view>
   <scroll-view class="cats" scroll-x="true" show-scrollbar="false">
     <view wx:for="{{cats}}" wx:key="id" class="cat {{cat===item.id?'cat-on':''}}" bindtap="onCat" data-id="{{item.id}}">{{item.name}}</view>
   </scroll-view>
-  <view wx:if="{{empty}}" class="empty">还没有收藏，点开壁纸收藏一张吧</view>
+  <view wx:if="{{empty}}" class="empty">还没有壁纸，换个分类看看吧</view>
   <view class="falls">
     <view class="col">
       <view wx:for="{{left}}" wx:key="id" class="card" bindtap="onTap" data-id="{{item.id}}">
         <image class="img" src="{{item.thumb}}" mode="widthFix" lazy-load="true"/>
-        <view class="card-foot"><text class="card-title">{{item.title}}</text><text wx:if="{{item.fav}}" class="fav">♥</text></view>
+        <view class="card-mask"></view>
+        <text class="card-title">{{item.title}}</text>
+        <text wx:if="{{item.fav}}" class="fav">♥</text>
       </view>
     </view>
     <view class="col">
       <view wx:for="{{right}}" wx:key="id" class="card" bindtap="onTap" data-id="{{item.id}}">
         <image class="img" src="{{item.thumb}}" mode="widthFix" lazy-load="true"/>
-        <view class="card-foot"><text class="card-title">{{item.title}}</text><text wx:if="{{item.fav}}" class="fav">♥</text></view>
+        <view class="card-mask"></view>
+        <text class="card-title">{{item.title}}</text>
+        <text wx:if="{{item.fav}}" class="fav">♥</text>
       </view>
     </view>
   </view>

@@ -15,13 +15,13 @@
     "navigationBarBackgroundColor": "#FFFFFF",
     "navigationBarTextStyle": "black",
     "navigationBarTitleText": "早一步壁纸",
-    "backgroundColor": "#F5F7F6",
+    "backgroundColor": "#FFFFFF",
     "backgroundTextStyle": "dark"
   },
   "tabBar": {
     "custom": true,
     "color": "#9AA5A0",
-    "selectedColor": "#07A85C",
+    "selectedColor": "#4E8A5A",
     "backgroundColor": "#FFFFFF",
     "borderStyle": "white",
     "list": [

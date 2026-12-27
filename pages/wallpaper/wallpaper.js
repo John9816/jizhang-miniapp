@@ -11,6 +11,7 @@ Page({
     items.forEach(function(it, i){ (i % 2 === 0 ? left : right).push(it) })
     this.setData({ left: left, right: right, empty: items.length === 0 })
   },
+  onSearch: function(){ wx.showToast({ title: '搜索即将上线', icon: 'none' }) },
   onCat: function(e){ this.setData({ cat: e.currentTarget.dataset.id }); this.refresh() },
   onTap: function(e){ wx.navigateTo({ url: '/pages/wallpaper-detail/wallpaper-detail?id=' + e.currentTarget.dataset.id }) },
   onPullDownRefresh: function(){ this.refresh(); wx.stopPullDownRefresh() },
