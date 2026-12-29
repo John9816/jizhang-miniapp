@@ -9,6 +9,10 @@ Page({
       if (info && info.statusBarHeight) statusBarHeight = info.statusBarHeight
     } catch (e) {}
     this.setData({ item: data.byId(q.id) || null, statusBarHeight: statusBarHeight })
+    if (!this.data.item) {
+      var self = this
+      data.loadRemote(function () { self.setData({ item: data.byId(q.id) || null }) })
+    }
   },
   onBack: function(){
     if (getCurrentPages().length > 1) wx.navigateBack()

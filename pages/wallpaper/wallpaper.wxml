@@ -3,8 +3,8 @@
     <view class="logo"><text class="logo-leaf">🌿</text><text class="logo-text">早一步壁纸</text></view>
     <view class="search" bindtap="onSearch" hover-class="hover-scale" hover-stay-time="80">🔍</view>
   </view>
-  <view class="hero" bindtap="onTap" data-id="cat-1" hover-class="hover-dim" hover-stay-time="80">
-    <image class="hero-img" src="/images/wallpaper/cat-1.jpg" mode="aspectFill"/>
+  <view class="hero" bindtap="onTap" data-id="{{hero.id}}" hover-class="hover-dim" hover-stay-time="80">
+    <image class="hero-img" src="{{hero.thumb}}" mode="aspectFill"/>
     <view class="hero-mask"></view>
     <view class="hero-text">
       <view class="hero-en">Good Wallpaper</view>

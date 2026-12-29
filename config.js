@@ -27,10 +27,11 @@ try {
   // 没有 config.local.js 时忽略
 }
 
-// 壁纸配置：remoteBase 填图床/CDN 域名后走远程图（需配 downloadFile 合法域名）；
+// 壁纸配置：Cloudflare R2（桶 duckmusic-apk 的 wallpaper/ 前缀，域名 dl.751152.xyz）。
+  // 小程序后台合法域名需加 https://dl.751152.xyz：request（拉 manifest.json）+ downloadFile（保存原图）。
   // adUnlock=true 且填激励视频广告位ID后，保存高清图需看完激励视频（流量主开通后开启）。
   var wallpaper = {
-    remoteBase: '',
+    remoteBase: 'https://dl.751152.xyz/wallpaper',
     adUnlock: false,
     rewardedVideoAdUnitId: ''
   }

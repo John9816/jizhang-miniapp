@@ -5,6 +5,8 @@ Page({
     var tab = typeof this.getTabBar === 'function' && this.getTabBar()
     if (tab) tab.setData({ selected: 2 })
     this.refresh()
+    var self = this
+    data.loadRemote(function (ok) { if (ok) self.refresh() })
   },
   refresh: function(){
     var all = data.list('fav')
