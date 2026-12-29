@@ -1,22 +1,33 @@
 <view class="wrap">
-  <view class="sec" wx:if="{{!empty}}"><view class="sec-title">我的收藏</view><view class="sec-more">共 {{count}} 张 · 长按可取消收藏</view></view>
+  <view class="head">
+    <view class="head-title">我的收藏</view>
+    <view class="head-count">共 {{count}} 张 · 长按可取消收藏</view>
+  </view>
+  <scroll-view class="cats" scroll-x="true" show-scrollbar="false">
+    <view wx:for="{{cats}}" wx:key="id" class="cat {{cat===item.id?'cat-on':''}}" hover-class="hover-scale" hover-stay-time="80" bindtap="onCat" data-id="{{item.id}}">{{item.name}}</view>
+  </scroll-view>
   <view wx:if="{{empty}}" class="empty">
     <view class="empty-icon">♥</view>
-    <view class="empty-title">还没有收藏</view>
-    <view class="empty-tip">点开喜欢的壁纸，收藏后在这里慢慢挑</view>
-    <view class="empty-btn" hover-class="hover-dim" hover-stay-time="80" bindtap="onGoWallpaper">去逛壁纸</view>
+    <view class="empty-title">{{count ? '这个分类还没有收藏' : '还没有收藏'}}</view>
+    <view class="empty-tip">{{count ? '换个分类看看，或去逛逛新图' : '点开喜欢的壁纸，收藏后在这里慢慢挑'}}</view>
+    <view wx:if="{{count}}" class="empty-btn" hover-class="hover-dim" hover-stay-time="80" bindtap="onResetCat">看全部收藏</view>
+    <view wx:else class="empty-btn" hover-class="hover-dim" hover-stay-time="80" bindtap="onGoWallpaper">去逛壁纸</view>
   </view>
-  <view class="falls">
+  <view class="falls" wx:else>
     <view class="col">
       <view wx:for="{{left}}" wx:key="id" class="card" hover-class="hover-dim" hover-stay-time="80" bindtap="onTap" bindlongpress="onLongPress" data-id="{{item.id}}">
         <image class="img" src="{{item.thumb}}" mode="widthFix" lazy-load="true"/>
-        <view class="card-foot"><text class="card-title">{{item.title}}</text><text class="fav">♥</text></view>
+        <view class="card-mask"></view>
+        <text class="card-title">{{item.title}}</text>
+        <text class="fav">♥</text>
       </view>
     </view>
     <view class="col">
       <view wx:for="{{right}}" wx:key="id" class="card" hover-class="hover-dim" hover-stay-time="80" bindtap="onTap" bindlongpress="onLongPress" data-id="{{item.id}}">
         <image class="img" src="{{item.thumb}}" mode="widthFix" lazy-load="true"/>
-        <view class="card-foot"><text class="card-title">{{item.title}}</text><text class="fav">♥</text></view>
+        <view class="card-mask"></view>
+        <text class="card-title">{{item.title}}</text>
+        <text class="fav">♥</text>
       </view>
     </view>
   </view>

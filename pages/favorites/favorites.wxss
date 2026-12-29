@@ -1,26 +1,22 @@
-page{background:#F5F7F6;color:#1A1F1E;font-size:28rpx}
-.wrap{padding:24rpx 24rpx calc(144rpx + env(safe-area-inset-bottom))}
-.hero{border-radius:32rpx;padding:36rpx 32rpx;color:#fff;background:linear-gradient(135deg,#15C97E,#07A85C 58%,#059A6B);box-shadow:0 16rpx 36rpx rgba(7,168,92,.28)}
-.hero-kicker{font-size:24rpx;opacity:.85;letter-spacing:2rpx}
-.hero-title{font-size:44rpx;font-weight:700;margin-top:10rpx}
-.hero-tip{font-size:26rpx;opacity:.92;line-height:1.6;margin-top:12rpx}
-.cats{white-space:nowrap;margin:28rpx 0 8rpx}
-.cat{display:inline-block;padding:14rpx 34rpx;margin-right:16rpx;background:#fff;border-radius:999rpx;font-size:27rpx;color:#5A6660;box-shadow:0 4rpx 16rpx rgba(26,31,30,.05)}
-.cat-on{background:#07A85C;color:#fff;font-weight:600}
-.sec{display:flex;align-items:baseline;justify-content:space-between;margin:8rpx 4rpx 4rpx}
-.sec-title{font-size:34rpx;font-weight:700}
-.sec-more{font-size:24rpx;color:#8A9490}
-.falls{display:flex;gap:20rpx;margin-top:20rpx}
-.col{flex:1;display:flex;flex-direction:column;gap:20rpx;min-width:0}
-.card{background:#fff;border-radius:28rpx;overflow:hidden;box-shadow:0 8rpx 28rpx rgba(26,31,30,.06)}
-.card:active{opacity:.85}
+/* 设计稿：白底 / 鼠尾草绿胶囊分类 / 双列大圆角图卡 */
+page{background:#FFFFFF;color:#1F2A22;font-size:28rpx}
+.wrap{padding:20rpx 28rpx calc(144rpx + env(safe-area-inset-bottom))}
+.head{display:flex;align-items:baseline;justify-content:space-between;padding:8rpx 4rpx 0}
+.head-title{font-size:42rpx;font-weight:700}
+.head-count{font-size:24rpx;color:#8A948C}
+.cats{white-space:nowrap;margin:30rpx 0 4rpx;padding:6rpx 0}
+.cat{display:inline-block;padding:16rpx 40rpx;margin-right:18rpx;background:#F1F3F0;border-radius:999rpx;font-size:27rpx;color:#3C4740;transition:background-color 160ms ease,color 160ms ease}
+.cat-on{background:#4E8A5A;color:#fff;font-weight:600}
+.falls{display:flex;gap:16rpx;margin-top:20rpx}
+.col{flex:1;display:flex;flex-direction:column;gap:16rpx;min-width:0}
+.card{position:relative;border-radius:24rpx;overflow:hidden;background:#F1F3F0}
+.card:active{opacity:.88}
 .img{width:100%;display:block}
-.card-foot{display:flex;justify-content:space-between;align-items:center;padding:18rpx 22rpx}
-.card-title{font-size:25rpx;font-weight:600;flex:1;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
-.fav{color:#E85D4D;font-size:28rpx;flex-shrink:0;margin-left:12rpx}/* 与首页/详情收藏红一致 */
-
-.empty{text-align:center;padding:160rpx 60rpx}
+.card-mask{position:absolute;left:0;right:0;bottom:0;height:96rpx;background:linear-gradient(transparent,rgba(20,32,24,.45))}
+.card-title{position:absolute;left:20rpx;right:20rpx;bottom:16rpx;color:#fff;font-size:24rpx;font-weight:600;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;text-shadow:0 2rpx 8rpx rgba(20,32,24,.45)}
+.fav{position:absolute;top:16rpx;right:16rpx;width:52rpx;height:52rpx;line-height:52rpx;text-align:center;background:rgba(255,255,255,.92);border-radius:50%;color:#E85D4D;font-size:28rpx;box-shadow:0 4rpx 14rpx rgba(20,32,24,.18)}
+.empty{text-align:center;padding:150rpx 60rpx 80rpx}
 .empty-icon{font-size:96rpx;color:#E85D4D;line-height:1}
-.empty-title{font-size:36rpx;font-weight:600;margin:24rpx 0 12rpx}
+.empty-title{font-size:36rpx;font-weight:600;margin:28rpx 0 12rpx}
 .empty-tip{color:#8A958F;font-size:28rpx;line-height:1.65}
 .empty-btn{margin:48rpx auto 0;width:320rpx;background:#4E8A5A;color:#fff;border-radius:999rpx;padding:24rpx 0;font-size:30rpx;font-weight:600;box-shadow:0 10rpx 24rpx rgba(78,138,90,.28)}

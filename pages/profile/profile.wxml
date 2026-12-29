@@ -1,14 +1,23 @@
 <view class="wrap">
-  <view class="hero">
-    <view class="hero-title">早一步壁纸</view>
-    <view class="hero-tip">每天9张新图 · 宋式冬至 / 冬日橘猫 / 冬日风景</view>
+  <view class="user">
+    <image class="avatar" src="/images/wallpaper/cat-1.jpg" mode="aspectFill"/>
+    <view class="user-main">
+      <view class="user-name">早一步壁纸</view>
+      <view class="user-tip">每天9张新图 · 宋式 / 橘猫 / 风景</view>
+    </view>
+    <view class="user-arrow" hover-class="hover-dim" hover-stay-time="80" bindtap="goWallpaper">›</view>
+  </view>
+  <view class="stats">
+    <view class="stat" hover-class="hover-dim" hover-stay-time="80" bindtap="goFavorites"><view class="stat-num">{{favCount}}</view><view class="stat-name">收藏</view></view>
+    <view class="stat"><view class="stat-num">{{savedCount}}</view><view class="stat-name">已保存</view></view>
+    <view class="stat" hover-class="hover-dim" hover-stay-time="80" bindtap="goWallpaper"><view class="stat-num">{{totalCount}}</view><view class="stat-name">图库</view></view>
   </view>
   <view class="card">
     <view class="row" hover-class="hover-bg" hover-stay-time="80" bindtap="goFavorites"><text class="row-icon">♥</text><text class="row-name">我的收藏</text><text class="row-val">{{favCount}} 张 ›</text></view>
-    <view class="row" hover-class="hover-bg" hover-stay-time="80" bindtap="goWallpaper"><text class="row-icon">🖼️</text><text class="row-name">今日壁纸</text><text class="row-val">›</text></view>
+    <view class="row" hover-class="hover-bg" hover-stay-time="80" bindtap="goWallpaper"><text class="row-icon">🖼️</text><text class="row-name">今日壁纸</text><text class="row-val">每天9张 ›</text></view>
     <view class="row" hover-class="hover-bg" hover-stay-time="80" bindtap="goTools"><text class="row-icon">🧰</text><text class="row-name">省钱工具</text><text class="row-val">拼假/积分/个税 ›</text></view>
     <button class="row share" hover-class="hover-bg" hover-stay-time="80" open-type="share"><text class="row-icon">↗</text><text class="row-name">分享给朋友</text><text class="row-val">›</text></button>
+    <view class="row" hover-class="hover-bg" hover-stay-time="80" bindtap="onCopyMp"><text class="row-icon">✉</text><text class="row-name">公众号「早一步信息差」</text><text class="row-val">复制 ›</text></view>
   </view>
-  <view class="about" hover-class="hover-dim" hover-stay-time="80" bindtap="onCopyMp">关注公众号「早一步信息差」，每天一条信息差，壁纸系列同步更新。<text class="about-copy">点这里复制公众号名 ›</text></view>
-  <view class="foot">早一步壁纸 · 图片仅供个人壁纸使用</view>
+  <view class="foot">早一步壁纸 · 图片仅供个人壁纸使用<br/>保存到相册后，在相册里设为壁纸</view>
 </view>

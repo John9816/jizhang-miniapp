@@ -1,10 +1,10 @@
 var data = require('../../utils/wallpaper-data.js')
 Page({
-  data: { favCount: 0 },
+  data: { favCount: 0, savedCount: 0, totalCount: 0 },
   onShow: function(){
     var tab = typeof this.getTabBar === 'function' && this.getTabBar()
     if (tab) tab.setData({ selected: 3 })
-    this.setData({ favCount: data.list('fav').length })
+    this.setData({ favCount: data.list('fav').length, savedCount: data.savedCount(), totalCount: data.total })
   },
   goFavorites: function(){ wx.switchTab({ url: '/pages/favorites/favorites' }) },
   goTools: function(){ wx.switchTab({ url: '/pages/tools/tools' }) },

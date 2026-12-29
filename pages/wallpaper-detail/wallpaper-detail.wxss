@@ -1,23 +1,29 @@
-/* 与首页同一设计语言：白底 / 鼠尾草绿 #4E8A5A / 大圆角卡片 / 胶囊按钮 */
-page{background:#FFFFFF}
-.page{height:100vh;display:flex;flex-direction:column;box-sizing:border-box;padding:16rpx 28rpx 0}
-.stage{position:relative;flex:1;min-height:0;border-radius:32rpx;overflow:hidden;background:#F1F3F0}
-.full{width:100%;height:100%;display:block;opacity:0;transition:opacity 260ms ease}
+/* 设计稿：全屏沉浸图 + 底部渐变信息区 + 鼠尾草绿胶囊保存按钮 */
+page{background:#101713}
+.page{position:relative;height:100vh;overflow:hidden;box-sizing:border-box;background:#101713}
+.full{position:absolute;left:0;top:0;width:100%;height:100%;display:block;opacity:0;transition:opacity 260ms ease}
 .full-on{opacity:1}
-.img-loading{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;color:#8A948C;font-size:27rpx;padding:24rpx}
-.missing{align-items:center;justify-content:center;text-align:center}
+.top-mask{position:absolute;left:0;right:0;top:0;height:220rpx;background:linear-gradient(rgba(16,23,19,.38),transparent)}
+.bottom-mask{position:absolute;left:0;right:0;bottom:0;height:560rpx;background:linear-gradient(transparent,rgba(16,23,19,.72))}
+.img-loading{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;color:#fff;font-size:27rpx;padding:24rpx;text-shadow:0 2rpx 10rpx rgba(0,0,0,.45)}
+.topbar{position:absolute;left:0;right:0;top:0;display:flex;align-items:center;justify-content:space-between;padding-left:28rpx;padding-right:28rpx;box-sizing:border-box}
+.round-btn{width:76rpx;height:76rpx;line-height:72rpx;text-align:center;border-radius:50%;background:rgba(16,23,19,.28);color:#fff;font-size:48rpx;flex-shrink:0}
+.share-top{margin:0;padding:0;font-size:34rpx;line-height:76rpx}
+.share-top::after{border:none}
+.bottom{position:absolute;left:0;right:0;bottom:0;padding:0 40rpx calc(36rpx + env(safe-area-inset-bottom));color:#fff}
+.title{font-size:42rpx;font-weight:700;text-shadow:0 2rpx 12rpx rgba(0,0,0,.4)}
+.sub{font-size:25rpx;opacity:.88;margin-top:12rpx;text-shadow:0 2rpx 8rpx rgba(0,0,0,.4)}
+.actions{display:flex;justify-content:space-around;margin:38rpx 24rpx 34rpx}
+.action{width:150rpx;text-align:center;color:#fff}
+.action-button{margin:0;padding:0;background:transparent;line-height:1.4;border-radius:0}
+.action-button::after{border:none}
+.action-icon{width:92rpx;height:92rpx;line-height:92rpx;margin:0 auto;border-radius:50%;background:rgba(255,255,255,.22);font-size:40rpx}
+.action-on{color:#FF8A7A;background:rgba(255,255,255,.34)}
+.action-name{font-size:24rpx;margin-top:14rpx;text-shadow:0 2rpx 8rpx rgba(0,0,0,.45)}
+.save-btn{height:104rpx;line-height:104rpx;text-align:center;border-radius:999rpx;background:#6FA67C;color:#fff;font-size:32rpx;font-weight:700;box-shadow:0 14rpx 34rpx rgba(16,23,19,.35)}
+.save-off{opacity:.55}
+.missing{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:#FFFFFF}
 .missing-icon{font-size:96rpx;line-height:1}
 .missing-title{font-size:34rpx;font-weight:700;color:#1F2A22;margin-top:32rpx}
 .missing-tip{font-size:27rpx;color:#8A948C;margin-top:14rpx}
 .missing-btn{margin-top:44rpx;padding:24rpx 60rpx;background:#4E8A5A;color:#fff;border-radius:999rpx;font-size:29rpx;font-weight:600}
-.save-off{opacity:.55}
-.fav-badge{position:absolute;top:24rpx;right:24rpx;width:64rpx;height:64rpx;line-height:64rpx;text-align:center;background:rgba(255,255,255,.92);border-radius:50%;color:#E85D4D;font-size:34rpx}
-.bar{display:flex;align-items:center;gap:16rpx;padding:28rpx 4rpx calc(28rpx + env(safe-area-inset-bottom));background:#FFFFFF}
-.info{flex:1;min-width:0}
-.title{font-size:32rpx;font-weight:700;color:#1F2A22;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
-.sub{font-size:23rpx;color:#8A948C;margin-top:8rpx;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
-.btn{padding:24rpx 34rpx;border-radius:999rpx;font-size:27rpx;font-weight:600;flex-shrink:0}
-.btn:active{opacity:.85}
-.fav-btn{background:#F1F3F0;color:#3C4740}
-.fav-on{background:#E7F0E9;color:#4E8A5A}
-.save-btn{background:#4E8A5A;color:#fff;box-shadow:0 10rpx 24rpx rgba(78,138,90,.32)}

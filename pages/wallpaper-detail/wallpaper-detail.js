@@ -1,8 +1,19 @@
 var data = require('../../utils/wallpaper-data.js')
 var config = require('../../config.js')
 Page({
-  data: { item: null, saving: false, imgLoaded: false, imgError: false },
-  onLoad: function(q){ this.setData({ item: data.byId(q.id) || null }) },
+  data: { item: null, saving: false, imgLoaded: false, imgError: false, statusBarHeight: 20 },
+  onLoad: function(q){
+    var statusBarHeight = 20
+    try {
+      var info = wx.getWindowInfo ? wx.getWindowInfo() : wx.getSystemInfoSync()
+      if (info && info.statusBarHeight) statusBarHeight = info.statusBarHeight
+    } catch (e) {}
+    this.setData({ item: data.byId(q.id) || null, statusBarHeight: statusBarHeight })
+  },
+  onBack: function(){
+    if (getCurrentPages().length > 1) wx.navigateBack()
+    else wx.switchTab({ url: '/pages/wallpaper/wallpaper' })
+  },
   onImgLoad: function(){ this.setData({ imgLoaded: true, imgError: false }) },
   onImgError: function(){ this.setData({ imgLoaded: false, imgError: true }) },
   onRetryImg: function(){
@@ -37,7 +48,7 @@ Page({
     var save = function(path){
       wx.saveImageToPhotosAlbum({
         filePath: path,
-        success: function(){ done(); if (wx.vibrateShort) wx.vibrateShort({ type: 'light' }); wx.showToast({ title: '已保存，去相册设壁纸吧', icon: 'success', duration: 1800 }) },
+        success: function(){ data.recordSaved(); done(); if (wx.vibrateShort) wx.vibrateShort({ type: 'light' }); wx.showToast({ title: '已保存，去相册设壁纸吧', icon: 'success', duration: 1800 }) },
         fail: function(e){
           done()
           if (String(e.errMsg).indexOf('cancel') >= 0) return

@@ -12,9 +12,13 @@ var LOCAL = []
 ;['song','cat','scene'].forEach(function(cat){
   for (var i=1;i<=4;i++) LOCAL.push({ id: cat+'-'+i, cat: cat, title: {song:'宋式冬至',cat:'冬日橘猫',scene:'冬日风景'}[cat]+' · '+i, thumb: '/images/wallpaper/'+cat+'-'+i+'.jpg', full: '/images/wallpaper/'+cat+'-'+i+'.jpg' })
 })
+function catName(id){
+  var found = CATS.filter(function(c){ return c.id === id })[0]
+  return found ? found.name : ''
+}
 function list(cat){
   var favs = wx.getStorageSync('wallpaper_favs') || []
-  var items = LOCAL.map(function(it){ return Object.assign({}, it, { fav: favs.indexOf(it.id)>=0 }) })
+  var items = LOCAL.map(function(it){ return Object.assign({}, it, { fav: favs.indexOf(it.id)>=0, catName: catName(it.cat) }) })
   if (cat==='fav') return items.filter(function(it){return it.fav})
   if (cat && cat!=='all') return items.filter(function(it){return it.cat===cat})
   return items
@@ -27,4 +31,10 @@ function toggleFav(id){
   wx.setStorageSync('wallpaper_favs', favs)
   return i<0
 }
-module.exports = { CATS: CATS, list: list, byId: byId, toggleFav: toggleFav, remoteBase: (config.wallpaper||{}).remoteBase || '' }
+function savedCount(){ return Number(wx.getStorageSync('wallpaper_saved_count')) || 0 }
+function recordSaved(){
+  var next = savedCount() + 1
+  wx.setStorageSync('wallpaper_saved_count', next)
+  return next
+}
+module.exports = { CATS: CATS, list: list, byId: byId, toggleFav: toggleFav, catName: catName, savedCount: savedCount, recordSaved: recordSaved, total: LOCAL.length, remoteBase: (config.wallpaper||{}).remoteBase || '' }
