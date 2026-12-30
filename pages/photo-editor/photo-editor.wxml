@@ -1,0 +1,120 @@
+<view class="editor">
+  <view style="height: {{navTop}}px"></view>
+  <view class="editor-nav">
+    <button class="back" aria-label="返回" bindtap="onBack">‹</button>
+    <text>修图</text>
+    <button class="save" disabled="{{saving || picking}}" bindtap="onSave">{{saving ? '保存中' : '保存'}}</button>
+  </view>
+
+  <view class="preview-area">
+    <view class="stage">
+      <view wx:if="{{images.length || count > 1}}" class="preview" style="width: {{previewWidth}}px; height: {{previewHeight}}px">
+        <block wx:for="{{cells}}" wx:key="index">
+          <image wx:if="{{item.src}}" class="photo-cell" src="{{item.src}}" mode="aspectFill" style="left: {{item.left}}%; top: {{item.top}}%; width: {{item.width}}%; height: {{item.height}}%; filter: {{filterStyle}}" />
+          <view wx:else class="photo-cell cell-empty" style="left: {{item.left}}%; top: {{item.top}}%; width: {{item.width}}%; height: {{item.height}}%" data-slot="{{index}}" bindtap="chooseImages">
+            <text>{{index === images.length ? '+' : '·'}}</text>
+          </view>
+        </block>
+        <view wx:if="{{frame.id !== 'none'}}" class="frame-overlay" style="width: {{unit}}px; height: {{unit}}px">
+          <view class="frame-ring" style="border-color: {{frame.color}}; border-width: {{unit * 0.035}}px"></view>
+          <text wx:for="{{frameMarks}}" wx:key="left" class="frame-mark" style="left: {{item.left}}%; top: {{item.top}}%; font-size: {{unit * 0.14}}px">{{frame.emoji}}</text>
+        </view>
+        <text wx:for="{{layers}}" wx:key="id" class="layer {{selected.id === item.id ? 'selected-layer' : ''}}" style="left: {{item.left}}%; top: {{item.top}}%; color: {{item.color}}; font-size: {{unit * item.size / 100}}px" data-id="{{item.id}}" catchtouchstart="startDrag" catchtouchmove="moveDrag" catchtouchend="endDrag" catchtouchcancel="endDrag">{{item.content || '…'}}</text>
+      </view>
+      <button wx:else class="empty-preview" bindtap="chooseImages" disabled="{{picking}}">
+        <text class="empty-icon">＋</text>
+        <text>{{picking ? '正在读取照片' : '从相册选择或拍照'}}</text>
+      </button>
+    </view>
+  </view>
+
+  <scroll-view class="panel" scroll-y enhanced show-scrollbar="{{false}}">
+    <view class="panel-content">
+      <block wx:if="{{panel === 'crop'}}">
+        <view class="options">
+          <button wx:for="{{ratios}}" wx:key="id" class="option {{ratio === item.id ? 'active' : ''}}" data-id="{{item.id}}" bindtap="onRatio">
+            <text>{{item.name}}</text><text class="option-label">{{item.label}}</text>
+          </button>
+        </view>
+        <view class="panel-footer">
+          <button class="link" data-id="frame" bindtap="onPanel">头像挂件 ›</button>
+          <button class="link" bindtap="chooseImages">{{images.length ? '更换照片' : '选择照片'}} ›</button>
+        </view>
+      </block>
+
+      <scroll-view wx:elif="{{panel === 'filter'}}" class="options-scroll" scroll-x enhanced show-scrollbar="{{false}}">
+        <view class="options filter-options">
+          <button wx:for="{{filters}}" wx:key="id" class="option filter-option {{filter === item.id ? 'active' : ''}}" data-id="{{item.id}}" bindtap="onFilter">
+            <image src="{{images[0].src || '/images/wallpaper/' + item.image + '.jpg'}}" mode="aspectFill" style="filter: {{item.style}}" />
+            <text>{{item.name}}</text>
+          </button>
+        </view>
+      </scroll-view>
+
+      <block wx:elif="{{panel === 'adjust'}}">
+        <view wx:for="{{controls}}" wx:key="id" class="slider-row">
+          <text>{{item.name}}</text>
+          <slider min="-50" max="50" step="1" value="{{adjustments[item.id]}}" activeColor="#4E8A5A" block-size="18" data-id="{{item.id}}" bindchanging="onAdjust" bindchange="onAdjust" />
+          <text class="slider-value">{{adjustments[item.id]}}</text>
+        </view>
+      </block>
+
+      <block wx:elif="{{panel === 'text'}}">
+        <view class="layer-row">
+          <button class="option" bindtap="addText">＋ 文字</button>
+          <input wx:if="{{selected.type === 'text'}}" class="text-input" value="{{selected.content}}" placeholder="输入文字" maxlength="30" bindinput="onText" />
+          <text wx:else class="panel-hint">添加文字后可拖动位置</text>
+          <button wx:if="{{selected.type === 'text'}}" class="link" bindtap="deleteLayer">删除</button>
+        </view>
+        <view wx:if="{{selected.type === 'text'}}" class="layer-row">
+          <button wx:for="{{colors}}" wx:key="*this" class="swatch {{selected.color === item ? 'active' : ''}}" style="background: {{item}}" aria-label="颜色 {{item}}" data-color="{{item}}" bindtap="onColor"></button>
+        </view>
+        <view wx:if="{{selected.type === 'text'}}" class="slider-row">
+          <text>大小</text><slider min="3" max="26" value="{{selected.size}}" activeColor="#4E8A5A" block-size="18" bindchanging="onSize" bindchange="onSize" />
+          <text class="slider-value">{{selected.size}}</text>
+        </view>
+      </block>
+
+      <block wx:elif="{{panel === 'sticker'}}">
+        <scroll-view class="options-scroll" scroll-x enhanced show-scrollbar="{{false}}">
+          <view class="options filter-options">
+            <button wx:for="{{emojis}}" wx:key="*this" class="option emoji" data-emoji="{{item}}" bindtap="addSticker">{{item}}</button>
+          </view>
+        </scroll-view>
+        <view wx:if="{{selected.type === 'sticker'}}" class="slider-row">
+          <text>缩放</text><slider min="5" max="36" value="{{selected.size}}" activeColor="#4E8A5A" block-size="18" bindchanging="onSize" bindchange="onSize" />
+          <button class="link" bindtap="deleteLayer">删除</button>
+        </view>
+        <button class="link frame-link" data-id="frame" bindtap="onPanel">头像挂件 ›</button>
+      </block>
+
+      <block wx:elif="{{panel === 'frame'}}">
+        <view class="options">
+          <button wx:for="{{frames}}" wx:key="id" class="option {{frame.id === item.id ? 'active' : ''}}" data-id="{{item.id}}" bindtap="onFrame">
+            <text class="frame-icon" style="border-color: {{item.color}}">{{item.emoji || '○'}}</text><text>{{item.name}}</text>
+          </button>
+        </view>
+      </block>
+
+      <block wx:elif="{{panel === 'collage'}}">
+        <view class="options">
+          <button class="option {{count === 1 ? 'active' : ''}}" data-count="{{1}}" bindtap="onCount">单图</button>
+          <button wx:for="{{counts}}" wx:key="*this" class="option {{count === item ? 'active' : ''}}" data-count="{{item}}" bindtap="onCount">{{item}} 张</button>
+        </view>
+        <view class="panel-footer">
+          <text class="panel-hint">已选 {{images.length}} / {{count}} 张</text>
+          <button class="link" bindtap="chooseImages">{{images.length ? '重新选图' : '选择照片'}} ›</button>
+        </view>
+      </block>
+    </view>
+  </scroll-view>
+
+  <view class="editor-tools">
+    <button wx:for="{{tools}}" wx:key="id" class="toolbar-button {{panel === item.id || (panel === 'frame' && item.id === 'sticker') ? 'active' : ''}}" data-id="{{item.id}}" bindtap="onPanel">
+      <text class="toolbar-icon">{{item.icon}}</text><text>{{item.name}}</text>
+    </button>
+  </view>
+
+  <canvas class="export-canvas" id="export-canvas" type="2d" />
+  <view wx:if="{{saving}}" class="saving-overlay" catchtouchmove="endDrag"></view>
+</view>

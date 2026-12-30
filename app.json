@@ -1,6 +1,13 @@
 {
   "pages": [
     "pages/wallpaper/wallpaper",
+    "pages/wallpaper-search/wallpaper-search",
+    "pages/photo-home/photo-home",
+    "pages/wallpaper-list/wallpaper-list",
+    "pages/album/album",
+    "pages/photo-editor/photo-editor",
+    "pages/my-works/my-works",
+    "pages/save-history/save-history",
     "pages/wallpaper-detail/wallpaper-detail",
     "pages/tools/tools",
     "pages/favorites/favorites",
@@ -27,15 +34,15 @@
     "list": [
       {
         "pagePath": "pages/wallpaper/wallpaper",
-        "text": "壁纸"
+        "text": "精选"
       },
       {
-        "pagePath": "pages/tools/tools",
-        "text": "工具"
+        "pagePath": "pages/wallpaper-search/wallpaper-search",
+        "text": "搜索"
       },
       {
-        "pagePath": "pages/favorites/favorites",
-        "text": "收藏"
+        "pagePath": "pages/photo-home/photo-home",
+        "text": "修图"
       },
       {
         "pagePath": "pages/profile/profile",

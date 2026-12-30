@@ -9,6 +9,9 @@ Page({
       if (info && info.statusBarHeight) statusBarHeight = info.statusBarHeight
     } catch (e) {}
     this.setData({ item: data.byId(q.id) || null, statusBarHeight: statusBarHeight })
+    data.reportStat(q.id, 'view')
+    var page = this
+    data.apiDetail(q.id, function (result) { if (result.item) page.setData({ item: result.item, related: result.related || [] }) })
     if (!this.data.item) {
       var self = this
       data.loadRemote(function () { self.setData({ item: data.byId(q.id) || null }) })
@@ -28,6 +31,7 @@ Page({
   onFav: function(){
     if (!this.data.item) return
     var fav = data.toggleFav(this.data.item.id)
+    if (fav) data.reportStat(this.data.item.id, 'fav')
     this.setData({ 'item.fav': fav })
     if (wx.vibrateShort) wx.vibrateShort({ type: 'light' })
     wx.showToast({ title: fav ? '已收藏，在「收藏」里看' : '已取消收藏', icon: fav ? 'success' : 'none', duration: 1400 })
@@ -48,11 +52,19 @@ Page({
     this.setData({ saving: true })
     wx.showLoading({ title: '保存中…', mask: true })
     var done = function(){ wx.hideLoading(); self.setData({ saving: false }) }
-    var src = this.data.item.full
+    var item = this.data.item
+    var src = item.full
     var save = function(path){
       wx.saveImageToPhotosAlbum({
         filePath: path,
-        success: function(){ data.recordSaved(); done(); if (wx.vibrateShort) wx.vibrateShort({ type: 'light' }); wx.showToast({ title: '已保存，去相册设壁纸吧', icon: 'success', duration: 1800 }) },
+        success: function(){
+          done()
+          var logged = true
+          try { data.recordSaved({ type: 'wallpaper', id: item.id, title: item.title }) } catch (error) { logged = false }
+          data.reportStat(item.id, 'save')
+          if (wx.vibrateShort) wx.vibrateShort({ type: 'light' })
+          wx.showToast({ title: logged ? '已保存，去相册设壁纸吧' : '已保存到相册，历史记录失败', icon: logged ? 'success' : 'none', duration: 1800 })
+        },
         fail: function(e){
           done()
           if (String(e.errMsg).indexOf('cancel') >= 0) return
@@ -74,4 +86,8 @@ Page({
     if (!it) return { title: '早一步壁纸｜每天9张新图' }
     return { title: it.title + '｜早一步壁纸', query: 'id=' + it.id, imageUrl: it.thumb }
   }
+  ,onOpenAlbum:function(){var it=this.data.item;if(it&&it.album_id)wx.navigateTo({url:'/pages/album/album?id='+encodeURIComponent(it.album_id)})}
+  ,onRetouch:function(){var it=this.data.item;if(!it)return;var self=this;wx.downloadFile({url:it.full,success:function(res){wx.navigateTo({url:'/pages/photo-editor/photo-editor?src='+encodeURIComponent(res.tempFilePath)+'&title='+encodeURIComponent(it.title)})},fail:function(){wx.showToast({title:'图片加载失败，请稍后重试',icon:'none'})}})}
+  ,onRelated:function(e){wx.redirectTo({url:'/pages/wallpaper-detail/wallpaper-detail?id='+e.currentTarget.dataset.id})}
+  ,onTag:function(e){var item=this.data.item;if(!item)return;var cat=e.currentTarget.dataset.cat;var date=e.currentTarget.dataset.date;if(cat)wx.navigateTo({url:'/pages/wallpaper-list/wallpaper-list?cat='+encodeURIComponent(cat)+'&title='+encodeURIComponent(item.catName||'壁纸')});else if(date)wx.navigateTo({url:'/pages/wallpaper-list/wallpaper-list?tag='+encodeURIComponent(date)+'&title='+encodeURIComponent(date)})}
 })

@@ -1,42 +1,12 @@
 <view class="wrap">
-  <view class="head">
-    <view class="logo"><text class="logo-leaf">🌿</text><text class="logo-text">早一步壁纸</text></view>
-    <view class="search" bindtap="onSearch" hover-class="hover-scale" hover-stay-time="80">🔍</view>
-  </view>
-  <view class="hero" bindtap="onTap" data-id="{{hero.id}}" hover-class="hover-dim" hover-stay-time="80">
-    <image class="hero-img" src="{{hero.thumb}}" mode="aspectFill"/>
-    <view class="hero-mask"></view>
-    <view class="hero-text">
-      <view class="hero-en">Good Wallpaper</view>
-      <view class="hero-en">Good Mood ♡</view>
-      <view class="hero-tip">今日壁纸 · 每天9张新图</view>
-    </view>
-  </view>
-  <scroll-view class="cats" scroll-x="true" show-scrollbar="false">
-    <view wx:for="{{cats}}" wx:key="id" class="cat {{cat===item.id?'cat-on':''}}" hover-class="hover-scale" hover-stay-time="80" bindtap="onCat" data-id="{{item.id}}">{{item.name}}</view>
-  </scroll-view>
-  <view wx:if="{{empty}}" class="empty">
-    <view class="empty-icon">🌿</view>
-    <view class="empty-title">这个分类还没有壁纸</view>
-    <view class="empty-tip">新图每天更新，先去全部里逛逛</view>
-    <view class="empty-btn" bindtap="onResetCat" hover-class="hover-dim" hover-stay-time="80">看全部壁纸</view>
-  </view>
-  <view class="falls">
-    <view class="col">
-      <view wx:for="{{left}}" wx:key="id" class="card" hover-class="hover-dim" hover-stay-time="80" bindtap="onTap" data-id="{{item.id}}">
-        <image class="img" src="{{item.thumb}}" mode="widthFix" lazy-load="true"/>
-        <view class="card-mask"></view>
-        <text class="card-title">{{item.title}}</text>
-        <text wx:if="{{item.fav}}" class="fav">♥</text>
-      </view>
-    </view>
-    <view class="col">
-      <view wx:for="{{right}}" wx:key="id" class="card" hover-class="hover-dim" hover-stay-time="80" bindtap="onTap" data-id="{{item.id}}">
-        <image class="img" src="{{item.thumb}}" mode="widthFix" lazy-load="true"/>
-        <view class="card-mask"></view>
-        <text class="card-title">{{item.title}}</text>
-        <text wx:if="{{item.fav}}" class="fav">♥</text>
-      </view>
-    </view>
-  </view>
+  <view class="head"><text class="brand">早一步壁纸</text><view class="search" bindtap="onSearch">🔍 搜一搜好看的壁纸</view></view>
+  <view wx:if="{{home.banner}}" class="hero" bindtap="onTap" data-id="{{home.banner.id}}"><image src="{{home.banner.thumb}}" mode="aspectFill"/><view class="hero-copy"><text>今日壁纸 · 每天9张新图</text><text class="small">{{home.banner.title}}</text></view></view>
+  <view wx:if="{{home.todayAlbum}}" class="today" bindtap="onAlbum" data-id="{{home.todayAlbum.id}}"><image src="{{home.todayAlbum.cover_thumb||home.todayAlbum.cover}}" mode="aspectFill"/><view><text class="today-label">今日专辑</text><text class="today-title">{{home.todayAlbum.title}}</text><text class="today-sub">{{home.todayAlbum.date}} · {{home.todayAlbum.count}}张</text></view><text class="arrow">›</text></view>
+  <view class="entries"><view wx:for="{{home.entries}}" wx:key="id" class="entry" bindtap="onEntry" data-id="{{item.id}}" data-name="{{item.name}}"><text>{{item.icon}}</text><text>{{item.name}}</text></view></view>
+  <view class="announcement">📣 最新：{{home.announcement.text||'每天9张新壁纸，记得来看看'}}</view>
+  <scroll-view wx:if="{{home.albums.length}}" scroll-x class="albums"><view wx:for="{{home.albums}}" wx:key="id" class="album" bindtap="onAlbum" data-id="{{item.id}}"><image src="{{item.cover_thumb||item.cover}}" mode="aspectFill"/><text>{{item.title}}</text></view></scroll-view>
+  <scroll-view scroll-x class="tabs"><text wx:for="{{tabs}}" wx:key="0" class="tab {{tab===item[0]?'on':''}}" data-id="{{item[0]}}" bindtap="onTab">{{item[1]}}</text></scroll-view>
+  <view wx:if="{{empty&&tab==='pair'}}" class="empty">天生一对壁纸正在准备中</view><view wx:elif="{{empty}}" class="empty">还没有壁纸，稍后再来看看</view>
+  <view class="grid"><view wx:for="{{items}}" wx:key="id" class="card" bindtap="onTap" data-id="{{item.id}}"><image src="{{item.thumb}}" mode="aspectFill"/><text>{{item.title}}</text><text wx:if="{{item.fav}}" class="heart">♥</text></view></view>
+  <view wx:if="{{loading}}" class="state">加载中…</view><view wx:elif="{{items.length&&!hasMore}}" class="state">已经到底啦</view>
 </view>

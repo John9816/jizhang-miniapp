@@ -2,8 +2,6 @@ var data = require('../../utils/wallpaper-data.js')
 Page({
   data: { cats: data.CATS, cat: 'all', left: [], right: [], empty: false, count: 0 },/* 初始不闪空状态，onShow刷新后定 */
   onShow: function(){
-    var tab = typeof this.getTabBar === 'function' && this.getTabBar()
-    if (tab) tab.setData({ selected: 2 })
     this.refresh()
     var self = this
     data.loadRemote(function (ok) { if (ok) self.refresh() })

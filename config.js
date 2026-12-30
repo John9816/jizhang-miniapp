@@ -32,6 +32,7 @@ try {
   // adUnlock=true 且填激励视频广告位ID后，保存高清图需看完激励视频（流量主开通后开启）。
   var wallpaper = {
     remoteBase: 'https://dl.751152.xyz/wallpaper',
+    apiBase: 'https://dl.751152.xyz/wallpaper-api',
     adUnlock: false,
     rewardedVideoAdUnitId: ''
   }

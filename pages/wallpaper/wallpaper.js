@@ -1,30 +1,15 @@
 var data = require('../../utils/wallpaper-data.js')
 Page({
-  data: { cats: data.CATS, cat: 'all', left: [], right: [], empty: false, hero: { id: 'cat-1', thumb: '/images/wallpaper/cat-1.jpg' } },
-  onShow: function(){
-    var tab = typeof this.getTabBar === 'function' && this.getTabBar()
-    if (tab) tab.setData({ selected: 0 })
-    this.refresh()
-    var self = this
-    data.loadRemote(function (ok) { if (ok) self.refresh() })
-  },
-  refresh: function(){
-    var items = data.list(this.data.cat), left = [], right = []
-    items.forEach(function(it, i){ (i % 2 === 0 ? left : right).push(it) })
-    var first = data.list('all')[0]
-    this.setData({ left: left, right: right, empty: items.length === 0, hero: first ? { id: first.id, thumb: first.thumb } : this.data.hero })
-  },
-  onSearch: function(){ wx.showToast({ title: '搜索即将上线', icon: 'none' }) },
-  onCat: function(e){ if (e.currentTarget.dataset.id === this.data.cat) return; this.setData({ cat: e.currentTarget.dataset.id }); this.refresh() },
-  onResetCat: function(){ this.setData({ cat: 'all' }); this.refresh() },
-  onTap: function(e){ wx.navigateTo({ url: '/pages/wallpaper-detail/wallpaper-detail?id=' + e.currentTarget.dataset.id }) },
-  onPullDownRefresh: function(){ var self = this; data.loadRemote(function(){ self.refresh(); wx.stopPullDownRefresh() }) },
-  onShareAppMessage: function(){
-    var first = (this.data.left || [])[0]
-    return { title: '早一步壁纸｜每天9张新图，宋式冬至·冬日橘猫', path: '/pages/wallpaper/wallpaper', imageUrl: first ? first.thumb : '' }
-  },
-  onShareTimeline: function(){
-    var first = (this.data.left || [])[0]
-    return { title: '早一步壁纸｜每天9张新图', query: '', imageUrl: first ? first.thumb : '' }
-  }
+  data: { tab:'featured', tabs:[['featured','精选'],['latest','最新'],['albums','主题套图'],['pair','天生一对'],['lockscreen','最佳锁屏']], items:[], home:{}, page:1, loading:false, hasMore:true, empty:false },
+  onShow:function(){var tab=this.getTabBar&&this.getTabBar();if(tab)tab.setData({selected:0});this.refresh(true);data.loadRemote(function(){})},
+  refresh:function(reset){if(this.data.loading)return;var self=this,page=reset?1:this.data.page;this.setData({loading:true});data.apiList({tab:this.data.tab,page:page,pageSize:30},function(result){var items=reset?result.items:self.data.items.concat(result.items);self.setData({items:items,page:page+1,hasMore:result.hasMore,empty:!items.length,loading:false})});data.apiHome(function(home){self.setData({home:home})})},
+  onTab:function(e){var tab=e.currentTarget.dataset.id;if(tab===this.data.tab)return;this.setData({tab:tab,items:[],hasMore:true});this.refresh(true)},
+  onSearch:function(){wx.switchTab({url:'/pages/wallpaper-search/wallpaper-search'})},
+  onEntry:function(e){wx.navigateTo({url:'/pages/wallpaper-list/wallpaper-list?entry='+e.currentTarget.dataset.id+'&title='+encodeURIComponent(e.currentTarget.dataset.name)})},
+  onAlbum:function(e){wx.navigateTo({url:'/pages/album/album?id='+encodeURIComponent(e.currentTarget.dataset.id)})},
+  onTap:function(e){wx.navigateTo({url:'/pages/wallpaper-detail/wallpaper-detail?id='+e.currentTarget.dataset.id})},
+  onReachBottom:function(){if(this.data.hasMore&&!this.data.loading)this.refresh(false)},
+  onPullDownRefresh:function(){this.refresh(true);setTimeout(function(){wx.stopPullDownRefresh()},600)},
+  onShareAppMessage:function(){return{title:'早一步壁纸｜每天9张新图',path:'/pages/wallpaper/wallpaper'}},
+  onShareTimeline:function(){return{title:'早一步壁纸｜每天9张新图'}}
 })

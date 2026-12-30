@@ -1,0 +1,16 @@
+<view class="works-page">
+  <block wx:if="{{items.length}}">
+    <view class="works-hint">点击查看大图 · 长按图片删除</view>
+    <view class="works-grid">
+      <view wx:for="{{items}}" wx:key="id" class="work-card">
+        <image class="work-image" src="{{item.path}}" mode="aspectFill" lazy-load data-id="{{item.id}}" data-path="{{item.path}}" bindtap="onPreview" bindlongpress="onRemove" aria-label="{{item.title || '修图作品'}}" />
+        <button class="work-save" data-id="{{item.id}}" bindtap="onSave" disabled="{{!!savingId}}">{{savingId === item.id ? '保存中…' : '保存到相册'}}</button>
+      </view>
+    </view>
+  </block>
+  <view wx:else class="works-empty">
+    <text class="works-empty-title">还没有作品</text>
+    <text class="works-hint">修图保存后，作品就会出现在这里。</text>
+    <button class="works-action" bindtap="goRetouch">去修图</button>
+  </view>
+</view>

@@ -22,6 +22,8 @@ from pathlib import Path
 BUCKET = "duckmusic-apk"
 BASE = "https://dl.751152.xyz/wallpaper"
 TOKEN_FILE = Path.home() / ".config/cloudflare/token"
+ADMIN_KEY_FILE = Path.home() / ".config/wallpaper-api/admin-key"
+WALLPAPER_API = "https://dl.751152.xyz/wallpaper-api/admin/import"
 REPO = Path(__file__).resolve().parent.parent
 BIZHI_ROOT = Path.home() / "workspace/goals/3000/files"
 THUMB_CACHE = Path("/tmp/wallpaper-thumbs")
@@ -122,6 +124,34 @@ def sample_items():
     return items
 
 
+def album_id(item):
+    import re
+    match = re.search(r"第\s*(\d+)\s*期", item.get("series", "") or item.get("title", ""))
+    return "%s-%s%s" % (item.get("date", ""), item.get("cat", ""), "-" + str(int(match.group(1))) if match else "")
+
+
+def sync_d1(items):
+    try:
+        key = ADMIN_KEY_FILE.read_text().strip()
+    except OSError:
+        print("警告：找不到 D1 管理密钥，跳过 D1 同步")
+        return
+    if not key:
+        print("警告：D1 管理密钥为空，跳过 D1 同步")
+        return
+    req = urllib.request.Request(WALLPAPER_API, data=json.dumps({"items": items}, ensure_ascii=False).encode(), method="POST",
+        headers={"Content-Type": "application/json", "x-admin-key": key})
+    try:
+        with urllib.request.urlopen(req, timeout=60) as res:
+            result = json.load(res)
+        if result.get("code") != 0:
+            print("警告：D1 同步失败：%s" % result)
+        else:
+            print("D1 已同步：%s 张" % result.get("data", {}).get("imported", len(items)))
+    except Exception as exc:
+        print("警告：D1 同步失败：%s" % exc)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--date", help="只传这一天的 bizhi-YYYY-MM-DD")
@@ -141,6 +171,14 @@ def main():
         todo += samples
     print(f"待传 {len(todo)} 张（清单共 {len(items)} 张贴图 + {len(samples)} 张示例）")
     if args.dry_run:
+        d1_items = [it for it in items if not args.date or it["date"] == args.date]
+        print(f"将同步 D1：{len(d1_items)} 张")
+        target = d1_items if args.date else items
+        if target:
+            latest = sorted(target, key=lambda it: (it.get("date", ""), it.get("series", "")), reverse=True)[0]
+            aid = album_id(latest)
+            print(f"专辑 albumId：{aid}")
+            print(f"深链：pages/album/album?id={aid}")
         return
 
     token = TOKEN_FILE.read_text().strip()
@@ -166,6 +204,13 @@ def main():
     put(token, acct, "wallpaper/manifest.json",
         json.dumps(manifest, ensure_ascii=False, indent=1).encode(), "application/json")
     print(f"manifest 已更新：{BASE}/manifest.json（{len(items)} 张）")
+    d1_items = [{k: v for k, v in it.items() if not k.startswith("_")} for it in items if not args.date or it["date"] == args.date]
+    sync_d1(d1_items)
+    if d1_items:
+        target = sorted(d1_items, key=lambda it: (it.get("date", ""), it.get("series", "")), reverse=True)[0]
+        aid = album_id(target)
+        print(f"专辑 albumId：{aid}")
+        print(f"深链：pages/album/album?id={aid}")
 
 
 if __name__ == "__main__":

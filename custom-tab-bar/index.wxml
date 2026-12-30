@@ -1,19 +1,11 @@
 <view class="tabbar" wx:if="{{!hidden}}">
   <view class="tabbar-surface"></view>
-  <view class="tab" style="left:0" bindtap="onTab" data-path="/pages/wallpaper/wallpaper" hover-class="tab-pressed">
-    <view class="tab-icon-wrap {{selected===0?'tab-icon-active':''}}"><text class="tab-emoji">🖼️</text></view>
-    <view class="tab-text {{selected===0?'tab-text-on':''}}">壁纸</view>
-  </view>
-  <view class="tab" style="left:25%" bindtap="onTab" data-path="/pages/tools/tools" hover-class="tab-pressed">
-    <view class="tab-icon-wrap {{selected===1?'tab-icon-active':''}}"><text class="tab-emoji">🧰</text></view>
-    <view class="tab-text {{selected===1?'tab-text-on':''}}">工具</view>
-  </view>
-  <view class="tab" style="left:50%" bindtap="onTab" data-path="/pages/favorites/favorites" hover-class="tab-pressed">
-    <view class="tab-icon-wrap {{selected===2?'tab-icon-active':''}}"><text class="tab-emoji tab-emoji-heart">♥</text></view>
-    <view class="tab-text {{selected===2?'tab-text-on':''}}">收藏</view>
-  </view>
-  <view class="tab" style="left:75%" bindtap="onTab" data-path="/pages/profile/profile" hover-class="tab-pressed">
-    <view class="tab-icon-wrap {{selected===3?'tab-icon-active':''}}"><text class="tab-emoji">👤</text></view>
-    <view class="tab-text {{selected===3?'tab-text-on':''}}">我的</view>
+  <view class="tabbar-items">
+    <view wx:for="{{tabs}}" wx:key="path" class="tab {{selected === index ? 'tab-on' : ''}}" bindtap="onTab" data-index="{{index}}" hover-class="tab-pressed" aria-role="button" aria-label="{{item.name}}">
+      <view wx:if="{{item.icon === 'magic'}}" class="magic-icon"><text>🪄</text></view>
+      <view wx:elif="{{item.icon === 'search'}}" class="tab-icon search-icon"></view>
+      <image wx:else class="tab-icon" src="/images/ui/{{item.icon}}{{selected === index ? '-active' : ''}}.png" mode="aspectFit" />
+      <text class="tab-text">{{item.name}}</text>
+    </view>
   </view>
 </view>

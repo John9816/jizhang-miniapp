@@ -1,0 +1,16 @@
+page { background: #f6f8f5; color: #23362a; }
+.history-page { padding: 24rpx 26rpx calc(32rpx + env(safe-area-inset-bottom)); }
+.history-list { overflow: hidden; border-radius: 24rpx; background: #fff; }
+.history-row { display: flex; align-items: center; gap: 20rpx; width: 100%; margin: 0; padding: 16rpx 20rpx; box-sizing: border-box; border-radius: 0; background: #fff; color: inherit; line-height: normal; text-align: left; }
+.history-row + .history-row { border-top: 1rpx solid #edf1ed; }
+.history-row::after, .history-action::after { border: 0; }
+.history-thumb { display: block; flex: none; width: 86rpx; height: 96rpx; border-radius: 12rpx; background: #e9f0e8; }
+.history-placeholder { color: #4e8a5a; font-size: 38rpx; line-height: 96rpx; text-align: center; }
+.history-info { flex: 1; min-width: 0; }
+.history-title { display: block; overflow: hidden; color: #23362a; font-size: 28rpx; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
+.history-meta { display: block; margin-top: 8rpx; color: #63766a; font-size: 23rpx; }
+.history-arrow { flex: none; color: #63766a; font-size: 36rpx; }
+.history-pressed { background: #eef4ee; }
+.history-empty { display: flex; flex-direction: column; align-items: center; gap: 14rpx; padding: 170rpx 16rpx 60rpx; text-align: center; }
+.history-empty-title { font-size: 36rpx; font-weight: 700; }
+.history-action { margin: 12rpx 0 0; padding: 0 42rpx; border-radius: 40rpx; color: #fff; background: #4e8a5a; font-size: 27rpx; line-height: 76rpx; }

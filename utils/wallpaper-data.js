@@ -5,6 +5,7 @@
 // 远程拉不到时用上次缓存清单；连缓存都没有（首次且断网/域名未配）用本地示例图，页面不空白。
 var config = require('../config.js')
 var REMOTE_BASE = (config.wallpaper || {}).remoteBase || ''
+var API_BASE = (config.wallpaper || {}).apiBase || ''
 var CACHE_KEY = 'wallpaper_manifest_v1'
 var CATS = [
   { id: 'all', name: '全部' },
@@ -84,16 +85,130 @@ function toggleFav(id) {
   wx.setStorageSync('wallpaper_favs', favs)
   return i < 0
 }
+function favoriteCount() { return readLocalList('wallpaper_favs').length }
 function savedCount() { return Number(wx.getStorageSync('wallpaper_saved_count')) || 0 }
-function recordSaved() {
+var WORKS_KEY = 'wallpaper_my_works_v1'
+var HISTORY_KEY = 'wallpaper_save_history_v1'
+var localSequence = 0
+function localId(prefix) { return prefix + '-' + Date.now() + '-' + (++localSequence) }
+function readLocalList(key) {
+  try {
+    var entries = wx.getStorageSync(key)
+    return Array.isArray(entries) ? entries.slice() : []
+  } catch (error) { return [] }
+}
+function works() { return readLocalList(WORKS_KEY) }
+function history() { return readLocalList(HISTORY_KEY) }
+function addHistory(record) {
+  var entries = history()
+  entries.unshift(Object.assign({ time: Date.now() }, record, { logId: localId('save') }))
+  entries = entries.slice(0, 100)
+  wx.setStorageSync(HISTORY_KEY, entries)
+  return entries
+}
+function recordSaved(record) {
   var next = savedCount() + 1
   wx.setStorageSync('wallpaper_saved_count', next)
+  if (record) addHistory(Object.assign({ type: 'wallpaper' }, record))
   return next
+}
+function addWork(record) {
+  var entries = works()
+  entries.unshift(Object.assign({ id: localId('work'), time: Date.now() }, record))
+  var removed = entries.slice(50)
+  entries = entries.slice(0, 50)
+  wx.setStorageSync(WORKS_KEY, entries)
+  removed.forEach(deleteWorkFile)
+  return { items: entries, removed: removed, work: entries[0] }
+}
+function removeWork(id) {
+  var entries = works()
+  var removed = entries.filter(function (item) { return item.id === id })[0]
+  if (removed) {
+    wx.setStorageSync(WORKS_KEY, entries.filter(function (item) { return item.id !== id }))
+    deleteWorkFile(removed)
+  }
+  return removed
+}
+function deleteWorkFile(item) {
+  if (!item.path) return
+  var fs = wx.getFileSystemManager()
+  var root = wx.env.USER_DATA_PATH + '/wallpaper-work-'
+  if (item.path.indexOf(root) === 0) fs.unlink({ filePath: item.path, fail: function () {} })
+  else fs.removeSavedFile({ filePath: item.path, fail: function () {} })
+}
+async function persistWork(tempFilePath, record) {
+  var filePath = wx.env.USER_DATA_PATH + '/' + localId('wallpaper-work') + '.jpg'
+  var fs = wx.getFileSystemManager()
+  var savedPath = await new Promise(function (resolve, reject) {
+    fs.saveFile({ tempFilePath: tempFilePath, filePath: filePath, success: function (result) { resolve(result.savedFilePath || filePath) }, fail: reject })
+  })
+  try { return addWork(Object.assign({}, record, { path: savedPath })).work }
+  catch (error) { deleteWorkFile({ path: savedPath }); throw error }
 }
 function total() { return remoteItems && remoteItems.length ? remoteItems.length : LOCAL.length }
 
+function filterItems(items, params) {
+  params = params || {}
+  var tab = params.tab || 'featured'
+  var out = (items || []).slice()
+  if (params.cat && params.cat !== 'all') out = out.filter(function (it) { return it.cat === params.cat })
+  if (params.tag) out = out.filter(function (it) { return (it.tags || []).some(function (tag) { return (typeof tag === 'string' ? tag : tag.name) === params.tag }) || String(it.title + ' ' + (it.series || '')).indexOf(params.tag) >= 0 })
+  if (params.album) out = out.filter(function (it) { return it.album_id === params.album || albumId(it) === params.album })
+  if (tab === 'pair') return []
+  if (tab === 'lockscreen') out = out.filter(function (it) { return it.is_lockscreen || /09$/.test(it.id) })
+  if (tab === 'latest' || tab === 'albums' || tab === 'featured') out.sort(function (a, b) { return String(b.date || '').localeCompare(String(a.date || '')) || (Number(a.seq) || 99) - (Number(b.seq) || 99) })
+  var page = Math.max(1, Number(params.page) || 1), size = Math.max(1, Math.min(60, Number(params.pageSize) || 30))
+  return params.paginate === false ? out : out.slice((page - 1) * size, page * size)
+}
+function searchItems(items, q) {
+  q = String(q || '').trim().toLowerCase()
+  if (!q) return []
+  return (items || []).filter(function (it) { return [it.title, it.series, it.catName, catName(it.cat), (it.tags || []).map(function (t) { return typeof t === 'string' ? t : t.name }).join(' ')].join(' ').toLowerCase().indexOf(q) >= 0 })
+}
+function albumId(item) {
+  var issue = String(item.series || item.title || '').match(/第\s*(\d+)\s*期/)
+  return String(item.date || '') + '-' + String(item.cat || '') + (issue ? '-' + Number(issue[1]) : '')
+}
+function searchAlbums(items, q) {
+  var words = (String(q || '').toLowerCase().replace(/第\s*(\d+)\s*期/g, ' 第$1期 ').match(/第\d+期|[^\s·｜，。！？、,!?]+/g) || [])
+  var groups = {}
+  ;(items || []).forEach(function (it) {
+    var id = albumId(it)
+    if (!groups[id]) groups[id] = { id:id, title:it.series || it.title || '', date:it.date || '', count:0, cover:it.thumb, cat:it.cat }
+    groups[id].count += 1
+    var idSeq = String(it.id).match(/(\d{2})$/)
+    if ((Number(it.seq) || Number(idSeq && idSeq[1]) || 0) === 1) groups[id].cover = it.thumb
+  })
+  return Object.keys(groups).map(function (id) { return groups[id] }).filter(function (album) {
+    var text = (album.title + ' ' + album.id).toLowerCase().replace(/第\s*(\d+)\s*期/g, '第$1期')
+    return words.every(function (word) { return text.indexOf(word) >= 0 })
+  })
+}
+function localItems() { return remoteItems && remoteItems.length ? remoteItems : LOCAL }
+function requestApi(path, method, data, cb) {
+  if (!API_BASE || typeof wx === 'undefined' || !wx.request) return cb(false)
+  wx.request({ url: API_BASE + path, method: method || 'GET', data: data, header: method === 'POST' ? { 'content-type': 'application/json' } : {},
+    success: function (res) { var body = res.data; cb(res.statusCode >= 200 && res.statusCode < 300 && body && body.code === 0, body && body.data) }, fail: function () { cb(false) } })
+}
+function apiList(params, cb) {
+  params = params || {}; var query = Object.keys(params).filter(function (k) { return params[k] !== '' && params[k] != null }).map(function (k) { return encodeURIComponent(k) + '=' + encodeURIComponent(params[k]) }).join('&')
+  requestApi('/list' + (query ? '?' + query : ''), 'GET', null, function (ok, result) {
+    if (ok) return cb(result)
+    var all = filterItems(localItems(), Object.assign({}, params, { paginate: false })), page = Number(params.page) || 1, size = Math.min(60, Number(params.pageSize) || 30)
+    cb({ items: decorate(all.slice((page - 1) * size, page * size)), total: all.length, page: page, pageSize: size, hasMore: page * size < all.length })
+  })
+}
+function apiHome(cb) { requestApi('/home', 'GET', null, function (ok, result) { if (ok) return cb(result); var items = decorate(localItems()).sort(function (a,b) { return String(b.date||'').localeCompare(String(a.date||'')) }); var albums = searchAlbums(items, ''); cb({ banner: items[0] || null, entries: [{id:'chat-bg',name:'聊天背景',icon:'💬',count:0},{id:'avatar',name:'头像',icon:'🙂',count:0},{id:'emoji',name:'表情',icon:'😀',count:0},{id:'pendant',name:'头像挂件',icon:'🎈',count:0}], announcement:{text:'每天9张新壁纸，记得来看看',date:''}, todayAlbum:albums[0] || null, albums:albums.slice(0,10), featured:items.slice(0,30), total:items.length }) }) }
+function apiSearch(q, cb) { requestApi('/search?q=' + encodeURIComponent(q || ''), 'GET', null, function (ok, r) { if (ok) { r.items = decorate(r.items || []); return cb(r) } var items = localItems(); cb({ items: decorate(searchItems(items, q)), albums: searchAlbums(items, q), hotTags: [], categories: [] }) }) }
+function apiDetail(id, cb) { requestApi('/detail?id=' + encodeURIComponent(id), 'GET', null, function (ok, r) { if (ok) { r.item = decorate([r.item])[0]; return cb(r) } var item = byId(id); cb({ item: item, related: item ? decorate(localItems().filter(function (it) { return it.id !== id && it.cat === item.cat }).slice(0,9)) : [] }) }) }
+function reportStat(id, event) { requestApi('/stats', 'POST', { id:id, event:event }, function () {}) }
+
 module.exports = {
   CATS: CATS, list: list, byId: byId, toggleFav: toggleFav, catName: catName,
-  savedCount: savedCount, recordSaved: recordSaved, total: total,
-  loadRemote: loadRemote, remoteBase: REMOTE_BASE
+  favoriteCount: favoriteCount, savedCount: savedCount, recordSaved: recordSaved, total: total,
+  loadRemote: loadRemote, remoteBase: REMOTE_BASE, filterItems: filterItems, searchItems: searchItems,
+  apiHome: apiHome, apiList: apiList, apiSearch: apiSearch, apiDetail: apiDetail, reportStat: reportStat,
+  albumId: albumId, albumIdOf: albumId, searchAlbums: searchAlbums,
+  works: works, addWork: addWork, persistWork: persistWork, removeWork: removeWork, history: history, addHistory: addHistory
 }

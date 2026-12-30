@@ -3,119 +3,73 @@
   left: 0;
   right: 0;
   bottom: 0;
-  height: calc(112rpx + env(safe-area-inset-bottom));
-  box-sizing: border-box;
-  background: transparent;
+  height: calc(140rpx + env(safe-area-inset-bottom));
+  pointer-events: none;
   z-index: 900;
-  /* 触控容器与白色底板同高，凸起按钮自然溢出，不覆盖上方内容的点击。 */
 }
 
 .tabbar-surface {
   position: absolute;
+  top: 28rpx;
   left: 0;
   right: 0;
   bottom: 0;
-  height: calc(112rpx + env(safe-area-inset-bottom));
-  background: #FFFFFF;
   border-radius: 28rpx 28rpx 0 0;
-  box-shadow: 0 -8rpx 28rpx rgba(26, 31, 30, 0.10);
-  z-index: 1;
+  background: #fff;
+  box-shadow: 0 -8rpx 28rpx rgba(26, 31, 30, 0.1);
+  pointer-events: auto;
+}
+
+.tabbar-items {
+  position: absolute;
+  top: 28rpx;
+  left: 0;
+  right: 0;
+  height: 112rpx;
+  display: flex;
 }
 
 .tab {
-  pointer-events: auto;
-  position: absolute;
-  bottom: env(safe-area-inset-bottom);
-  width: 25%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  height: 112rpx;
-  padding-top: 6rpx;
-  z-index: 2;
-}
-.tab-left { left: 0; }
-.tab-stats { left: 50%; }
-.tab-profile { left: 75%; }
-
-.tab-icon-wrap {
-  width: 80rpx;
-  height: 48rpx;
-  border-radius: 24rpx;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: background-color 180ms ease, transform 100ms ease;
-}
-.tab-icon-active { background: #E7F0E9; }/* 选中态胶囊底，不只靠文字变色 */
-.tab-icon { width: 44rpx; height: 44rpx; display: block; }
-.add-icon {
-  width: 48rpx;
-  height: 48rpx;
-  display: block;
-}
-
-.tab-text {
-  font-size: 22rpx;
-  color: #9AA5A0;
-  margin-top: 6rpx;
-  line-height: 1.2;
-  transition: color 180ms ease;
-}
-
-.tab-text-on {
-  color: #4E8A5A;
-  font-weight: 600;
-}
-
-/* 中间凸起的记一笔 */
-.tab-add {
-  pointer-events: auto;
-  position: absolute;
-  left: 40%;
-  bottom: env(safe-area-inset-bottom);
-  width: 20%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  height: 160rpx;
-  z-index: 3;
-}
-
-.add-btn {
   position: relative;
-  z-index: 3;
-  width: 100rpx;
-  height: 100rpx;
-  border-radius: 50%;
-  margin-top: 4rpx;
-  background: linear-gradient(135deg, #FF9A3D, #F26D1D);
-  box-shadow: 0 10rpx 24rpx rgba(242, 109, 29, 0.36), 0 0 0 8rpx #FFFFFF;
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: flex-end;
+  flex-direction: column;
+  gap: 6rpx;
+  padding-bottom: 14rpx;
+  color: #69766e;
+  pointer-events: auto;
+}
+
+.tab-on { color: #4e8a5a; }
+.tab-text { font-size: 22rpx; line-height: 28rpx; }
+.tab-on .tab-text { font-weight: 600; }
+.tab-icon { width: 44rpx; height: 44rpx; }
+.search-icon { position: relative; }
+.search-icon::before { content: ''; position: absolute; top: 3rpx; left: 4rpx; width: 24rpx; height: 24rpx; border: 4rpx solid currentColor; border-radius: 50%; }
+.search-icon::after { content: ''; position: absolute; top: 28rpx; left: 30rpx; width: 4rpx; height: 14rpx; border-radius: 2rpx; background: currentColor; transform: rotate(-45deg); }
+
+.magic-icon {
+  position: absolute;
+  top: -28rpx;
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: transform 100ms ease, box-shadow 160ms ease;
+  width: 96rpx;
+  height: 96rpx;
+  box-sizing: border-box;
+  border: 7rpx solid #fff;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #6ba978, #3f8050);
+  box-shadow: 0 8rpx 22rpx rgba(45, 103, 57, 0.3);
+  font-size: 46rpx;
+  line-height: 1;
+  pointer-events: auto;
 }
 
-.add-btn:active {
-  transform: scale(0.94);
-}
-.tab-pressed .tab-icon-wrap { transform: scale(0.92); background: #F1F3F0; }
-.tab-pressed .add-btn { transform: scale(0.94); box-shadow: 0 4rpx 12rpx rgba(242, 109, 29, 0.28), 0 0 0 8rpx #FFFFFF; }
+.tab-on .magic-icon { background: linear-gradient(145deg, #619f6e, #347244); }
+.tab-pressed .tab-icon, .tab-pressed .magic-icon { transform: scale(0.94); }
 @media (prefers-reduced-motion: reduce) {
-  .tab-icon-wrap, .tab-text, .add-btn { transition: none; }
-  .tab-pressed .tab-icon-wrap, .tab-pressed .add-btn, .add-btn:active { transform: none; }
+  .tab-pressed .tab-icon, .tab-pressed .magic-icon { transform: none; }
 }
-
-.add-text {
-  font-size: 20rpx;
-  color: #F26D1D;
-  margin-top: 8rpx;
-  font-weight: 600;
-  line-height: 1.2;
-}
-
-.tab-emoji{font-size:38rpx;line-height:1;opacity:.55;filter:grayscale(.35)}
-.tab-icon-active .tab-emoji{opacity:1;filter:none}
-.tab-emoji-heart{color:#E85D4D;font-size:36rpx}/* ♥是文本字形，与emoji图标视觉等大 */

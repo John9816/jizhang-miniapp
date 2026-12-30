@@ -1,22 +1,30 @@
-/* 设计稿：白底 / 圆形头像 / 鼠尾草浅绿统计卡 / 图标列表 */
-page{background:#FFFFFF;color:#1F2A22;font-size:28rpx}
-.wrap{min-height:100vh;box-sizing:border-box;padding:28rpx 32rpx calc(160rpx + env(safe-area-inset-bottom))}
-.user{display:flex;align-items:center;padding:18rpx 4rpx 34rpx}
-.avatar{width:132rpx;height:132rpx;border-radius:50%;flex-shrink:0;background:#F1F3F0}
-.user-main{flex:1;min-width:0;margin-left:28rpx}
-.user-name{font-size:40rpx;font-weight:700}
-.user-tip{font-size:25rpx;color:#8A948C;margin-top:12rpx;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
-.user-arrow{width:64rpx;height:64rpx;line-height:60rpx;text-align:center;font-size:44rpx;color:#B7C0BB;flex-shrink:0}
-.stats{display:flex;background:#E7F0E9;border-radius:28rpx;padding:34rpx 0}
-.stat{flex:1;text-align:center}
-.stat-num{font-size:42rpx;font-weight:700;color:#1F2A22}
-.stat-name{font-size:24rpx;color:#6B7A6F;margin-top:10rpx}
-.card{margin-top:28rpx;padding:4rpx 0}
-.row{display:flex;align-items:center;padding:32rpx 4rpx;border-bottom:1rpx solid #EEF2F0;background:#fff;font-size:31rpx;text-align:left;width:100%;box-sizing:border-box}
-.row:last-child{border-bottom:none}
-.row-icon{width:58rpx;height:58rpx;line-height:58rpx;text-align:center;font-size:30rpx;background:#E7F0E9;color:#4E8A5A;border-radius:18rpx;margin-right:24rpx;flex-shrink:0}
-.row-name{flex:1;color:#1F2A22;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
-.row-val{color:#9AA5A0;font-size:27rpx;flex-shrink:0;margin-left:16rpx}
-.share{margin:0;line-height:1.4;border-radius:0}
-.share::after{border:none}
-.foot{text-align:center;color:#B7C0BB;font-size:24rpx;margin-top:56rpx;line-height:1.7;padding:0 40rpx}
+page { background: #f6f8f5; color: #23362a; }
+.profile { min-height: 100vh; padding-bottom: calc(184rpx + env(safe-area-inset-bottom)); }
+.profile button { padding: 0; margin: 0; border: 0; border-radius: 0; background: transparent; line-height: normal; color: inherit; }
+.profile button::after { border: 0; }
+.profile-hero { background: radial-gradient(ellipse at 86% 5%, #d5e8cc 0%, transparent 56%), linear-gradient(168deg, #c5dbc8, #f6f8f5 92%); padding: 0 36rpx 48rpx; }
+.profile-identity { display: flex; gap: 24rpx; align-items: center; }
+.profile .profile-avatar { position: relative; width: 132rpx; height: 132rpx; flex: none; overflow: visible; }
+.profile-avatar image { display: block; width: 100%; height: 100%; border: 4rpx solid #fff; box-sizing: border-box; border-radius: 50%; }
+.profile-avatar-edit { position: absolute; right: 0; bottom: 0; width: 38rpx; height: 38rpx; line-height: 34rpx; border: 2rpx solid #fff; background: #4e8a5a; color: #fff; border-radius: 50%; font-size: 22rpx; }
+.profile-info { flex: 1; min-width: 0; }
+.profile-name { display: flex; align-items: center; gap: 10rpx; color: #4e8a5a; }
+.profile-name input { flex: 1; min-width: 0; max-width: 380rpx; height: 60rpx; color: #23362a; font-size: 38rpx; font-weight: 700; }
+.profile-signature { color: #596e5f; font-size: 25rpx; }
+.profile-stats { display: flex; margin: 0 24rpx 26rpx; }
+.profile .profile-stat { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 7rpx; padding: 14rpx 0; color: #617167; font-size: 24rpx; }
+.profile-stat + .profile-stat { border-left: 1rpx solid #e1e7df; }
+.profile-count { font-weight: 700; color: #23362a; font-size: 36rpx; }
+.profile-menu { overflow: hidden; margin: 0 24rpx; padding: 0 22rpx; border-radius: 30rpx; background: #fff; }
+.profile .profile-row { width: 100%; display: flex; align-items: center; gap: 16rpx; min-height: 83rpx; font-size: 29rpx; text-align: left; }
+.profile-row + .profile-row { border-top: 1rpx solid #eef2ee; }
+.profile-icon { flex: none; width: 50rpx; text-align: center; font-size: 34rpx; }
+.profile-tail { margin-left: auto; color: #697b6e; font-size: 24rpx; }
+.profile-mp { display: flex; align-items: center; gap: 14rpx; margin: 26rpx 24rpx 0; padding: 26rpx 22rpx; border-radius: 28rpx; background: linear-gradient(125deg, #edf5e5, #d8ecc9); }
+.profile-leaf { flex: none; font-size: 42rpx; }
+.profile-mp-info { flex: 1; min-width: 0; }
+.profile-mp-title, .profile-mp-subtitle { display: block; }
+.profile-mp-title { font-size: 30rpx; font-weight: 700; }
+.profile-mp-subtitle { margin-top: 5rpx; color: #536b59; font-size: 21rpx; }
+.profile .profile-follow { flex: none; border-radius: 24rpx; padding: 12rpx 18rpx; background: #fff; color: #397347; font-size: 23rpx; font-weight: 600; }
+.profile .profile-pressed { opacity: 0.7; }

@@ -1,0 +1,25 @@
+<template name="record">
+  <image wx:if="{{thumb}}" class="history-thumb" src="{{thumb}}" mode="aspectFill" lazy-load />
+  <view wx:else class="history-thumb history-placeholder" aria-hidden="true">▧</view>
+  <view class="history-info">
+    <text class="history-title">{{title}}</text>
+    <text class="history-meta">{{type}}{{time ? ' · ' + time : ''}}</text>
+  </view>
+</template>
+
+<view class="history-page">
+  <view wx:if="{{items.length}}" class="history-list">
+    <block wx:for="{{items}}" wx:key="key">
+      <button wx:if="{{item.wallpaperId}}" class="history-row" bindtap="onOpenWallpaper" data-id="{{item.wallpaperId}}" hover-class="history-pressed">
+        <template is="record" data="{{...item}}" />
+        <text class="history-arrow" aria-hidden="true">›</text>
+      </button>
+      <view wx:else class="history-row"><template is="record" data="{{...item}}" /></view>
+    </block>
+  </view>
+  <view wx:else class="history-empty">
+    <text class="history-empty-title">还没有保存记录</text>
+    <text class="history-meta">保存壁纸或修图作品后，记录会显示在这里。</text>
+    <button class="history-action" bindtap="goFeatured">去精选</button>
+  </view>
+</view>

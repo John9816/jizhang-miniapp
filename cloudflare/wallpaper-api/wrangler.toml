@@ -1,0 +1,8 @@
+name = "wallpaper-api"
+main = "worker.js"
+compatibility_date = "2026-12-30"
+routes = [{ pattern = "dl.751152.xyz/wallpaper-api/*", zone_name = "751152.xyz" }]
+[[d1_databases]]
+binding = "DB"
+database_name = "wallpaper"
+database_id = "93fd800f-62cc-4a59-b1d4-c7fd71681e89"
