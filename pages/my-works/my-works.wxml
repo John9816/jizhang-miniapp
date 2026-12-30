@@ -3,8 +3,9 @@
     <view class="works-hint">点击查看大图 · 长按图片删除</view>
     <view class="works-grid">
       <view wx:for="{{items}}" wx:key="id" class="work-card">
-        <image class="work-image" src="{{item.path}}" mode="aspectFill" lazy-load data-id="{{item.id}}" data-path="{{item.path}}" bindtap="onPreview" bindlongpress="onRemove" aria-label="{{item.title || '修图作品'}}" />
-        <button class="work-save" data-id="{{item.id}}" bindtap="onSave" disabled="{{!!savingId}}">{{savingId === item.id ? '保存中…' : '保存到相册'}}</button>
+        <image wx:if="{{item.path}}" class="work-image" src="{{item.path}}" mode="aspectFill" lazy-load data-id="{{item.id}}" data-path="{{item.path}}" bindtap="onPreview" bindlongpress="onRemove" aria-label="{{item.title || '修图作品'}}" />
+        <view wx:else class="work-image works-hint" data-id="{{item.id}}" bindlongpress="onRemove">{{item.title || '修图作品'}}<view>图片仅在原设备</view></view>
+        <button wx:if="{{item.path}}" class="work-save" data-id="{{item.id}}" bindtap="onSave" disabled="{{!!savingId}}">{{savingId === item.id ? '保存中…' : '保存到相册'}}</button>
       </view>
     </view>
   </block>

@@ -8,17 +8,12 @@
 
   <view class="preview-area">
     <view class="stage">
-      <view wx:if="{{images.length || count > 1}}" class="preview" style="width: {{previewWidth}}px; height: {{previewHeight}}px">
-        <block wx:for="{{cells}}" wx:key="index">
-          <image wx:if="{{item.src}}" class="photo-cell" src="{{item.src}}" mode="aspectFill" style="left: {{item.left}}%; top: {{item.top}}%; width: {{item.width}}%; height: {{item.height}}%; filter: {{filterStyle}}" />
-          <view wx:else class="photo-cell cell-empty" style="left: {{item.left}}%; top: {{item.top}}%; width: {{item.width}}%; height: {{item.height}}%" data-slot="{{index}}" bindtap="chooseImages">
-            <text>{{index === images.length ? '+' : '·'}}</text>
-          </view>
-        </block>
-        <view wx:if="{{frame.id !== 'none'}}" class="frame-overlay" style="width: {{unit}}px; height: {{unit}}px">
-          <view class="frame-ring" style="border-color: {{frame.color}}; border-width: {{unit * 0.035}}px"></view>
-          <text wx:for="{{frameMarks}}" wx:key="left" class="frame-mark" style="left: {{item.left}}%; top: {{item.top}}%; font-size: {{unit * 0.14}}px">{{frame.emoji}}</text>
+      <view wx:if="{{images.length || count > 1}}" class="preview" style="width: {{previewWidth}}px; height: {{previewHeight}}px" catchtouchstart="startCrop" catchtouchmove="moveCrop" catchtouchend="endCrop" catchtouchcancel="endCrop">
+        <view wx:for="{{cells}}" wx:key="slot" class="photo-cell {{item.src ? '' : 'cell-empty'}}" style="left: {{item.x}}px; top: {{item.y}}px; width: {{item.width}}px; height: {{item.height}}px; border-radius: {{item.radius || 0}}px" data-slot="{{index}}" bindtap="onCell">
+          <image wx:if="{{item.src}}" src="{{item.src}}" mode="scaleToFill" style="left: {{item.left}}px; top: {{item.top}}px; width: {{item.imageWidth}}px; height: {{item.imageHeight}}px; filter: {{filterStyle}}" />
+          <text wx:else>{{index === images.length ? '+' : '·'}}</text>
         </view>
+        <canvas type="2d" id="frame-canvas" class="frame-overlay" style="width: {{unit}}px; height: {{unit}}px" />
         <text wx:for="{{layers}}" wx:key="id" class="layer {{selected.id === item.id ? 'selected-layer' : ''}}" style="left: {{item.left}}%; top: {{item.top}}%; color: {{item.color}}; font-size: {{unit * item.size / 100}}px" data-id="{{item.id}}" catchtouchstart="startDrag" catchtouchmove="moveDrag" catchtouchend="endDrag" catchtouchcancel="endDrag">{{item.content || '…'}}</text>
       </view>
       <button wx:else class="empty-preview" bindtap="chooseImages" disabled="{{picking}}">
@@ -35,6 +30,10 @@
           <button wx:for="{{ratios}}" wx:key="id" class="option {{ratio === item.id ? 'active' : ''}}" data-id="{{item.id}}" bindtap="onRatio">
             <text>{{item.name}}</text><text class="option-label">{{item.label}}</text>
           </button>
+        </view>
+        <view wx:if="{{count === 1 && images.length}}" class="slider-row">
+          <text>缩放</text><slider min="100" max="400" value="{{crop.zoom * 100}}" block-size="18" bindchanging="onCropZoom" bindchange="onCropZoom" />
+          <text class="slider-value">{{crop.zoom}}×</text>
         </view>
         <view class="panel-footer">
           <button class="link" data-id="frame" bindtap="onPanel">头像挂件 ›</button>
@@ -89,11 +88,11 @@
       </block>
 
       <block wx:elif="{{panel === 'frame'}}">
-        <view class="options">
+        <scroll-view class="options-scroll" scroll-x enhanced show-scrollbar="{{false}}"><view class="options filter-options">
           <button wx:for="{{frames}}" wx:key="id" class="option {{frame.id === item.id ? 'active' : ''}}" data-id="{{item.id}}" bindtap="onFrame">
             <text class="frame-icon" style="border-color: {{item.color}}">{{item.emoji || '○'}}</text><text>{{item.name}}</text>
           </button>
-        </view>
+        </view></scroll-view>
       </block>
 
       <block wx:elif="{{panel === 'collage'}}">
@@ -101,8 +100,10 @@
           <button class="option {{count === 1 ? 'active' : ''}}" data-count="{{1}}" bindtap="onCount">单图</button>
           <button wx:for="{{counts}}" wx:key="*this" class="option {{count === item ? 'active' : ''}}" data-count="{{item}}" bindtap="onCount">{{item}} 张</button>
         </view>
+        <view wx:if="{{count > 1}}" class="slider-row"><text>间距</text><slider min="0" max="8" value="{{gap}}" data-key="gap" block-size="18" bindchanging="onCollageStyle" bindchange="onCollageStyle" /><text>{{gap}}%</text></view>
+        <view wx:if="{{count > 1}}" class="slider-row"><text>圆角</text><slider min="0" max="15" value="{{radius}}" data-key="radius" block-size="18" bindchanging="onCollageStyle" bindchange="onCollageStyle" /><text>{{radius}}%</text></view>
         <view class="panel-footer">
-          <text class="panel-hint">已选 {{images.length}} / {{count}} 张</text>
+          <text class="panel-hint">已选 {{images.length}} / {{count}} 张 · 点击格子换图</text>
           <button class="link" bindtap="chooseImages">{{images.length ? '重新选图' : '选择照片'}} ›</button>
         </view>
       </block>

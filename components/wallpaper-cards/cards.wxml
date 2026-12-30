@@ -1,0 +1,22 @@
+<template name="wallpaperCards">
+  <view wx:if="{{tab === 'albums'}}" class="collection-grid">
+    <view wx:for="{{items}}" wx:key="id" class="collection-card" data-id="{{item.id}}" bindtap="onAlbum">
+      <image src="{{item.cover}}" mode="aspectFill" lazy-load />
+      <view>{{item.title}}</view><text>{{item.date}} · {{item.count}}张</text>
+    </view>
+  </view>
+  <view wx:elif="{{tab === 'pair'}}" class="collection-grid">
+    <view wx:for="{{items}}" wx:key="id" class="collection-card">
+      <view class="pair-images">
+        <image wx:for="{{item.items}}" wx:for-item="member" wx:key="id" src="{{member.thumb}}" mode="aspectFill" lazy-load data-id="{{member.id}}" bindtap="onTap" aria-label="{{member.title}}" />
+      </view>
+      <view>{{item.title}}</view><text>{{item.date}}</text>
+    </view>
+  </view>
+  <view wx:else class="wallpaper-grid">
+    <view wx:for="{{items}}" wx:key="id" class="wallpaper-card" bindtap="onTap" data-id="{{item.id}}">
+      <image src="{{item.thumb}}" mode="aspectFill" lazy-load />
+      <text class="wallpaper-title">{{item.title}}</text><text wx:if="{{item.fav}}" class="wallpaper-heart">♥</text>
+    </view>
+  </view>
+</template>

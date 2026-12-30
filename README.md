@@ -166,3 +166,10 @@ node tests/local-e2e.js         # 本机双设备全链路（14 用例，需先�
 - **云端模式**：本机存储仍是页面唯一数据源（离线优先），`utils/cloud.js` 负责登录、推送脏数据、拉取增量按 LWW 合并；断网可用，恢复网络自动补同步
 - 页面只依赖 `db.js` 暴露的接口，切换云端模式**不需要改任何页面代码**
 
+## 早一步壁纸 2.1.0
+
+- 当前 `app.json` 启用壁纸小程序，精选入口为 `pages/wallpaper/wallpaper`；旧记账页面及后端不受壁纸登录影响。
+- Worker / D1 初始化、旧库迁移、密钥配置及内容导入见 [Wallpaper API](cloudflare/wallpaper-api/README.md)。在小程序后台配置 `config.js` 中的 API 域名为 `request` 合法域名，图片域名为 `downloadFile` 合法域名（当前均为 `https://dl.751152.xyz`）。
+- 提审前在微信公众平台完善隐私保护指引：说明登录时使用微信账号标识（服务端仅保存 OpenID 的 SHA-256 哈希），按用户操作同步头像、昵称、收藏、保存记录和作品元数据；说明相册选图用于本地修图、写入相册用于保存。修图原图与生成图不上传，主动设置的账号头像除外；未配置微信登录时仍可本机使用。
+- 专项回归：`node --test tests/wallpaper-v3.test.js tests/wallpaper-fix.test.js`。
+

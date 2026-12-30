@@ -1,1 +1,11 @@
-<view class="wrap"><view class="intro"><text class="title">{{title}}</text><text>{{date}} · {{catName}} · {{items.length}}张</text></view><view wx:if="{{loading}}" class="empty">专辑加载中…</view><view wx:elif="{{!items.length}}" class="empty">这期专辑暂时没有图片</view><view class="grid"><view wx:for="{{items}}" wx:key="id" bindtap="onTap" data-id="{{item.id}}"><image src="{{item.thumb}}" mode="aspectFill"/><text>{{item.title}}</text></view></view></view>
+<view class="wrap">
+  <image wx:if="{{cover}}" class="cover" src="{{cover}}" mode="aspectFill" />
+  <view class="intro"><text class="title">{{title}}</text><text wx:if="{{total}}">{{date}} · {{total}}张</text></view>
+  <view wx:if="{{total}}" class="album-actions">
+    <button bindtap="onSaveAll" disabled="{{saving}}">{{saving ? '保存中 ' + progress + '/' + total : '一键保存全套'}}</button>
+    <button open-type="share">分享专辑</button>
+  </view>
+  <view wx:if="{{loading}}" class="empty">专辑加载中…</view>
+  <view wx:elif="{{!items.length}}" class="empty">这期专辑暂时没有图片</view>
+  <view class="grid"><view wx:for="{{items}}" wx:key="id" bindtap="onTap" data-id="{{item.id}}"><image src="{{item.thumb}}" mode="aspectFill" lazy-load /><text>{{item.title}}</text></view></view>
+</view>

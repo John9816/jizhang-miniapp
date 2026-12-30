@@ -5,11 +5,11 @@ Page({
 
   onShow() { this.refresh() },
 
-  refresh() { this.setData({ items: data.works().filter(item => item.path) }) },
+  refresh() { this.setData({ items: data.works() }) },
 
   onPreview(event) {
     const current = event.currentTarget.dataset.path
-    wx.previewImage({ current, urls: this.data.items.map(item => item.path) })
+    if (current) wx.previewImage({ current, urls: this.data.items.map(item => item.path).filter(Boolean) })
   },
 
   onRemove(event) {
@@ -29,7 +29,7 @@ Page({
   onSave(event) {
     if (this.data.savingId) return
     const item = this.data.items.find(work => work.id === event.currentTarget.dataset.id)
-    if (!item) return
+    if (!item || !item.path) return
     this.setData({ savingId: item.id })
     wx.saveImageToPhotosAlbum({
       filePath: item.path,

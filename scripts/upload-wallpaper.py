@@ -155,8 +155,12 @@ def sync_d1(items):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--date", help="只传这一天的 bizhi-YYYY-MM-DD")
-    ap.add_argument("--cat", help="新日期的分类 id（cat/pet/song/scene）")
+    ap.add_argument("--cat", help="指定目标图片分类 id")
     ap.add_argument("--title", help="新日期的系列标题")
+    ap.add_argument("--type", choices=("wallpaper", "chat-bg", "avatar", "emoji", "pendant", "pair"))
+    ap.add_argument("--pair-group", help="情侣图组 ID")
+    ap.add_argument("--featured", type=int, help="精选权重")
+    ap.add_argument("--tags", help="逗号分隔标签；空字符串清空")
     ap.add_argument("--dry-run", action="store_true")
     args = ap.parse_args()
 
@@ -167,6 +171,12 @@ def main():
 
     items, samples = bizhi_items(), sample_items()
     todo = [it for it in items if not args.date or it["date"] == args.date]
+    metadata = {key: value for key, value in {
+        "cat": args.cat, "type": args.type, "pair_group": args.pair_group,
+        "featured": args.featured, "tags": [tag.strip() for tag in args.tags.replace("，", ",").split(",") if tag.strip()] if args.tags is not None else None,
+    }.items() if value is not None}
+    for item in todo:
+        item.update(metadata)
     if not args.date:
         todo += samples
     print(f"待传 {len(todo)} 张（清单共 {len(items)} 张贴图 + {len(samples)} 张示例）")

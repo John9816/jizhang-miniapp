@@ -11,11 +11,15 @@ Page({
     this.setData({ item: data.byId(q.id) || null, statusBarHeight: statusBarHeight })
     data.reportStat(q.id, 'view')
     var page = this
-    data.apiDetail(q.id, function (result) { if (result.item) page.setData({ item: result.item, related: result.related || [] }) })
-    if (!this.data.item) {
-      var self = this
-      data.loadRemote(function () { self.setData({ item: data.byId(q.id) || null }) })
-    }
+    data.apiDetail(q.id, function (result) {
+      if (result.item) page.setItem(result)
+      else data.loadRemote(function () { if (data.byId(q.id)) data.apiDetail(q.id, function (fallback) { if (fallback.item) page.setItem(fallback) }) })
+    })
+  },
+  setItem: function (result) {
+    var item = result.item
+    var tags = (item.tags || []).map(function (tag) { return typeof tag === 'string' ? tag : tag.name }).filter(Boolean)
+    this.setData({ item: Object.assign({}, item, { tags: tags }), related: result.related || [] })
   },
   onBack: function(){
     if (getCurrentPages().length > 1) wx.navigateBack()
@@ -86,8 +90,8 @@ Page({
     if (!it) return { title: '早一步壁纸｜每天9张新图' }
     return { title: it.title + '｜早一步壁纸', query: 'id=' + it.id, imageUrl: it.thumb }
   }
-  ,onOpenAlbum:function(){var it=this.data.item;if(it&&it.album_id)wx.navigateTo({url:'/pages/album/album?id='+encodeURIComponent(it.album_id)})}
+  ,onOpenAlbum:function(){var it=this.data.item;if(it&&(it.albumId||it.album_id))wx.navigateTo({url:'/pages/album/album?id='+encodeURIComponent(it.albumId||it.album_id)})}
   ,onRetouch:function(){var it=this.data.item;if(!it)return;var self=this;wx.downloadFile({url:it.full,success:function(res){wx.navigateTo({url:'/pages/photo-editor/photo-editor?src='+encodeURIComponent(res.tempFilePath)+'&title='+encodeURIComponent(it.title)})},fail:function(){wx.showToast({title:'图片加载失败，请稍后重试',icon:'none'})}})}
-  ,onRelated:function(e){wx.redirectTo({url:'/pages/wallpaper-detail/wallpaper-detail?id='+e.currentTarget.dataset.id})}
-  ,onTag:function(e){var item=this.data.item;if(!item)return;var cat=e.currentTarget.dataset.cat;var date=e.currentTarget.dataset.date;if(cat)wx.navigateTo({url:'/pages/wallpaper-list/wallpaper-list?cat='+encodeURIComponent(cat)+'&title='+encodeURIComponent(item.catName||'壁纸')});else if(date)wx.navigateTo({url:'/pages/wallpaper-list/wallpaper-list?tag='+encodeURIComponent(date)+'&title='+encodeURIComponent(date)})}
+  ,onRelated:function(e){wx.redirectTo({url:'/pages/wallpaper-detail/wallpaper-detail?id='+encodeURIComponent(e.currentTarget.dataset.id)})}
+  ,onTag:function(e){var tag=e.currentTarget.dataset.tag;if(tag)wx.navigateTo({url:'/pages/wallpaper-list/wallpaper-list?tag='+encodeURIComponent(tag)})}
 })

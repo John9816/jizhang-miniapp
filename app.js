@@ -9,6 +9,7 @@ App({
   },
 
   onShow() {
+    require('./utils/auth.js').sync()
     // 切回前台：拉取云端增量
     require('./utils/cloud.js').onAppShow()
   },

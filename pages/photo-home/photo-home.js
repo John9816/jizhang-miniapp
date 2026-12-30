@@ -1,4 +1,4 @@
-const { FILTERS, FRAMES, composeFilter, filterCss } = require('../../utils/photo-editor')
+const { FILTERS, FRAMES, TOOL_PRESETS, composeFilter, filterCss } = require('../../utils/photo-editor')
 
 Page({
   data: {
@@ -26,13 +26,7 @@ Page({
   },
 
   onTool(event) {
-    const presets = {
-      quick: { filter: 'fresh', panel: 'filter' },
-      frame: { ratio: 'square', panel: 'frame' },
-      collage: { ratio: 'square', panel: 'collage' },
-      chat: { ratio: 'chat', panel: 'crop' }
-    }
-    this.choose(presets[event.currentTarget.dataset.id])
+    this.choose(TOOL_PRESETS[event.currentTarget.dataset.id])
   },
 
   onFilter(event) {
@@ -46,21 +40,13 @@ Page({
   choose(preset) {
     if (!preset || this._choosing) return
     this._choosing = true
-    if (preset.panel === 'collage') {
-      wx.navigateTo({
-        url: '/pages/photo-editor/photo-editor?panel=collage&ratio=square',
-        complete: () => { this._choosing = false }
-      })
-      return
-    }
     wx.chooseMedia({
-      count: 1,
+      count: preset.count || 1,
       mediaType: ['image'],
       sourceType: ['album', 'camera'],
       success: result => {
-        const file = result.tempFiles[0]
-        if (!file) return
-        const params = { ...preset, src: file.tempFilePath }
+        if (!result.tempFiles.length) return
+        const params = { ...preset, sources: JSON.stringify(result.tempFiles.map(file => file.tempFilePath)) }
         const query = Object.keys(params).map(key => `${key}=${encodeURIComponent(params[key])}`).join('&')
         wx.navigateTo({ url: '/pages/photo-editor/photo-editor?' + query })
       },

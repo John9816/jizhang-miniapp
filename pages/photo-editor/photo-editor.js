@@ -44,7 +44,6 @@ Page({
     ratios: photo.RATIOS,
     filters: photo.FILTERS.map(item => ({ ...item, style: photo.filterCss(photo.composeFilter(item.id)) })),
     frames: photo.FRAMES,
-    frameMarks: photo.getFrameDecorations().map(({ x, y }) => ({ left: x * 100, top: y * 100 })),
     controls: ADJUSTMENTS,
     colors: ['#ffffff', '#202721', '#4e8a5a', '#ffdf88', '#ef92a8', '#8cb8f1'],
     emojis: ['✨', '🌸', '🌿', '💗', '⭐', '🐱', '🎀', '☁️', '🍀', '🌙'],
@@ -52,6 +51,7 @@ Page({
     panel: 'crop', ratio: 'original', filter: 'original', frame: photo.FRAMES[0],
     adjustments: { brightness: 0, contrast: 0, saturate: 0 },
     images: [], count: 1, cells: [], layers: [], selected: null,
+    crop: photo.DEFAULT_CROP, gap: 0, radius: 0,
     previewWidth: 0, previewHeight: 0, unit: 0, filterStyle: '',
     picking: false, saving: false
   },
@@ -63,12 +63,17 @@ Page({
     const filter = photo.FILTERS.some(item => item.id === options.filter) ? options.filter : 'original'
     const frame = photo.FRAMES.find(item => item.id === options.frame) || photo.FRAMES[0]
     this.title = decode(options.title) || '修图作品'
-    this.setData({ navTop: menu.bottom ? menu.bottom + 4 : 76, panel, ratio, filter, frame, count: panel === 'collage' ? 2 : 1 })
+    const count = panel === 'collage' ? (photo.COLLAGE_COUNTS.includes(Number(options.count)) ? Number(options.count) : 2) : 1
+    this.setData({ navTop: menu.bottom ? menu.bottom + 4 : 76, panel, ratio, filter, frame, count, gap: photo.clamp(Number(options.gap) || 0, 0, 8), radius: photo.clamp(Number(options.radius) || 0, 0, 15) })
     this.updateFilter()
-    if (options.src) {
+    let sources = options.src ? [decode(options.src)] : []
+    if (options.sources) {
+      try { sources = JSON.parse(decode(options.sources)) } catch (error) {}
+    }
+    if (Array.isArray(sources) && sources.length) {
       this.setData({ picking: true })
-      getImageInfo(decode(options.src)).then(image => {
-        this.setData({ images: [image] }, () => this.refreshPreview())
+      Promise.all(sources.slice(0, count).map(getImageInfo)).then(images => {
+        this.setData({ images }, () => this.refreshPreview())
       }).catch(() => toast('图片无法读取，请重新选图')).finally(() => this.setData({ picking: false }))
     }
   },
@@ -94,28 +99,51 @@ Page({
       const scale = Math.min(rect.width / size.width, rect.height / size.height)
       const previewWidth = size.width * scale
       const previewHeight = size.height * scale
-      const cells = photo.getCollageLayout(this.data.count).map((cell, index) => ({
-        left: cell.x * 100, top: cell.y * 100, width: cell.width * 100, height: cell.height * 100,
-        src: (this.data.images[index] || {}).src || ''
-      }))
-      this.setData({ cells, previewWidth, previewHeight, unit: Math.min(previewWidth, previewHeight) })
+      this.setData({ previewWidth, previewHeight, unit: Math.min(previewWidth, previewHeight) }, () => {
+        this.updateCells()
+        this.drawFramePreview()
+      })
     }).exec()
+  },
+
+  updateCells() {
+    const { previewWidth, previewHeight, images, count, gap, radius, crop } = this.data
+    if (!previewWidth || !previewHeight) return
+    const cells = photo.getCollageLayout(count, previewWidth, previewHeight, gap, radius).map((cell, index) => {
+      const image = images[index]
+      if (!image) return { ...cell, slot: index }
+      const region = photo.getCrop(image.width, image.height, cell.width, cell.height, count === 1 ? crop : undefined)
+      const scale = cell.width / region.width
+      return { ...cell, slot: index, src: image.src, left: -region.x * scale, top: -region.y * scale, imageWidth: image.width * scale, imageHeight: image.height * scale }
+    })
+    this.setData({ cells })
+  },
+
+  drawFramePreview() {
+    this.createSelectorQuery().select('#frame-canvas').fields({ node: true }).exec(result => {
+      const canvas = result[0]?.node
+      if (!canvas) return
+      const { unit, frame } = this.data
+      if (unit < 1) return
+      canvas.width = canvas.height = Math.round(unit * 2)
+      photo.drawFrame(canvas.getContext('2d'), frame.id, canvas.width, canvas.height)
+    })
   },
 
   chooseImages(event) {
     if (this.data.picking || this.data.saving) return
     const { count, images } = this.data
-    const slot = event && event.currentTarget.dataset.slot
-    if (slot !== undefined && Number(slot) !== images.length) return
-    const base = slot !== undefined ? images : []
+    const slot = event?.currentTarget.dataset.slot
+    const single = slot !== undefined
+    if (single && (Number(slot) > images.length || Number(slot) >= count)) return
     this.setData({ picking: true })
     wx.chooseMedia({
-      count: count - base.length,
+      count: single ? 1 : count,
       mediaType: ['image'],
       sourceType: ['album', 'camera'],
       success: result => {
         Promise.all(result.tempFiles.map(file => getImageInfo(file.tempFilePath))).then(selected => {
-          if (selected.length) this.setData({ images: base.concat(selected) }, () => this.refreshPreview())
+          if (selected.length) this.setData({ images: single ? photo.replaceCollageImage(images, Number(slot), selected[0], count) : selected, crop: photo.DEFAULT_CROP }, () => this.refreshPreview())
         }).catch(() => toast('图片无法读取，请重试')).finally(() => this.setData({ picking: false }))
       },
       fail: error => {
@@ -131,7 +159,35 @@ Page({
   },
 
   onRatio(event) {
-    this.setData({ ratio: event.currentTarget.dataset.id }, () => this.refreshPreview())
+    this.setData({ ratio: event.currentTarget.dataset.id, crop: photo.DEFAULT_CROP }, () => this.refreshPreview())
+  },
+
+  onCropZoom(event) {
+    this.setData({ 'crop.zoom': Number(event.detail.value) / 100 }, () => this.updateCells())
+  },
+
+  startCrop(event) {
+    const touch = event.touches[0], image = this.data.images[0]
+    if (this.data.count !== 1 || this.data.panel !== 'crop' || !touch || !image) return
+    const region = photo.getCrop(image.width, image.height, this.data.previewWidth, this.data.previewHeight, this.data.crop)
+    if (region) this.cropDrag = { image, region, x: touch.clientX, y: touch.clientY }
+  },
+
+  moveCrop(event) {
+    const touch = event.touches[0], drag = this.cropDrag
+    if (!touch || !drag) return
+    const { image, region } = drag
+    const x = (region.x + region.width / 2 - (touch.clientX - drag.x) * region.width / this.data.previewWidth) / image.width
+    const y = (region.y + region.height / 2 - (touch.clientY - drag.y) * region.height / this.data.previewHeight) / image.height
+    this.setData({ 'crop.x': photo.clamp(x, region.width / (2 * image.width), 1 - region.width / (2 * image.width)), 'crop.y': photo.clamp(y, region.height / (2 * image.height), 1 - region.height / (2 * image.height)) }, () => this.updateCells())
+  },
+
+  endCrop() { this.cropDrag = null },
+
+  onCell(event) { if (this.data.count > 1) this.chooseImages(event) },
+
+  onCollageStyle(event) {
+    this.setData({ [event.currentTarget.dataset.key]: Number(event.detail.value) }, () => this.updateCells())
   },
 
   onFilter(event) {
@@ -150,12 +206,12 @@ Page({
 
   onFrame(event) {
     const frame = photo.FRAMES.find(item => item.id === event.currentTarget.dataset.id)
-    if (frame) this.setData({ frame })
+    if (frame) this.setData({ frame }, () => this.drawFramePreview())
   },
 
   onCount(event) {
     const count = Number(event.currentTarget.dataset.count)
-    this.setData({ count, images: this.data.images.slice(0, count) }, () => this.refreshPreview())
+    this.setData({ count, images: this.data.images.slice(0, count), crop: photo.DEFAULT_CROP, ...(count === 1 ? { gap: 0, radius: 0 } : {}) }, () => this.refreshPreview())
   },
 
   addText() { this.addLayer('text', '输入文字', 8) },
@@ -256,7 +312,7 @@ Page({
   async exportImage() {
     const canvas = await new Promise((resolve, reject) => this.createSelectorQuery().select('#export-canvas')
       .fields({ node: true }).exec(result => result[0] && result[0].node ? resolve(result[0].node) : reject(new Error('Canvas unavailable'))))
-    const { images, filter, filterStyle, adjustments, frame, layers, count } = this.data
+    const { images, filter, filterStyle, adjustments, frame, layers, count, gap, radius, crop } = this.data
     const { width, height } = this.exportSize()
     canvas.width = width
     canvas.height = height
@@ -265,40 +321,47 @@ Page({
       const loaded = await Promise.all(images.map(image => loadCanvasImage(canvas, image.src)))
       const activeFilter = filter !== 'original' || Object.values(adjustments).some(Boolean)
       let nativeFilter = false
+      context.fillStyle = '#fff'
+      context.fillRect(0, 0, width, height)
       if (activeFilter && typeof context.filter === 'string') {
         try {
           context.filter = filterStyle
           nativeFilter = context.filter !== 'none'
         } catch (error) { nativeFilter = false }
       }
-      photo.getCollageLayout(count, width, height).forEach((cell, index) => {
+      photo.getCollageLayout(count, width, height, gap, radius).forEach((cell, index) => {
         const image = loaded[index]
-        const crop = photo.getCenteredCrop(image.width || images[index].width, image.height || images[index].height, cell.width, cell.height)
-        context.drawImage(image, crop.x, crop.y, crop.width, crop.height, cell.x, cell.y, cell.width, cell.height)
+        const region = photo.getCrop(image.width || images[index].width, image.height || images[index].height, cell.width, cell.height, count === 1 ? crop : undefined)
+        context.save()
+        if (cell.radius) { photo.roundedRect(context, cell); context.clip() }
+        context.drawImage(image, region.x, region.y, region.width, region.height, cell.x, cell.y, cell.width, cell.height)
+        context.restore()
       })
       if (nativeFilter) context.filter = 'none'
       if (activeFilter && !nativeFilter) {
         try {
-          const pixels = context.getImageData(0, 0, width, height)
-          photo.applyPixelFilter(pixels.data, photo.composeFilter(filter, adjustments))
-          context.putImageData(pixels, 0, 0)
+          const settings = photo.composeFilter(filter, adjustments)
+          photo.getCollageLayout(count, width, height, gap, radius).forEach(cell => {
+            const left = Math.ceil(cell.x), top = Math.ceil(cell.y)
+            const pixelWidth = Math.floor(cell.x + cell.width) - left, pixelHeight = Math.floor(cell.y + cell.height) - top
+            if (pixelWidth <= 0 || pixelHeight <= 0) return
+            const pixels = context.getImageData(left, top, pixelWidth, pixelHeight)
+            photo.applyPixelFilter(pixels.data, settings)
+            if (cell.radius) {
+              for (let py = 0; py < pixels.height; py++) for (let px = 0; px < pixels.width; px++) {
+                const dx = Math.max(0, cell.radius - Math.min(px + left - cell.x, cell.x + cell.width - px - left))
+                const dy = Math.max(0, cell.radius - Math.min(py + top - cell.y, cell.y + cell.height - py - top))
+                if (dx * dx + dy * dy >= cell.radius * cell.radius) pixels.data.fill(255, (py * pixels.width + px) * 4, (py * pixels.width + px) * 4 + 3)
+              }
+            }
+            context.putImageData(pixels, left, top)
+          })
         } catch (error) { throw new Error('Filter export unavailable') }
       }
       const unit = Math.min(width, height)
       context.textAlign = 'center'
       context.textBaseline = 'middle'
-      if (frame.id !== 'none') {
-        context.beginPath()
-        context.arc(width / 2, height / 2, unit * 0.405, 0, Math.PI * 2)
-        context.strokeStyle = frame.color
-        context.lineWidth = unit * 0.035
-        context.stroke()
-        context.font = `${unit * 0.14}px sans-serif`
-        context.fillStyle = frame.color
-        photo.getFrameDecorations().forEach(mark => {
-          context.fillText(frame.emoji, (width - unit) / 2 + mark.x * unit, (height - unit) / 2 + mark.y * unit)
-        })
-      }
+      photo.drawFrame(context, frame.id, width, height)
       layers.forEach(layer => {
         if (!layer.content) return
         context.font = `${unit * layer.size / 100}px sans-serif`

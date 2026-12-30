@@ -1,1 +1,26 @@
-<view class="page" wx:if="{{item}}"><view class="topbar" style="padding-top:{{statusBarHeight}}px"><view class="round" bindtap="onBack">‹</view><button class="round share" open-type="share">↗</button></view><view class="content"><view class="photo"><image src="{{item.full}}" mode="aspectFill" bindload="onImgLoad" binderror="onImgError"/><view wx:if="{{imgError}}" class="retry" bindtap="onRetryImg">加载失败，点此重试</view></view><view class="title">{{item.title}}</view><view class="chips"><view class="chip" data-cat="{{item.cat}}" bindtap="onTag">{{item.catName||'壁纸'}}</view><view class="chip" data-date="{{item.date}}" bindtap="onTag">{{item.date}}</view><view wx:if="{{item.series}}" class="chip" data-series="{{item.series}}" bindtap="onOpenAlbum">{{item.series}}</view></view><view wx:if="{{item.album_id}}" class="album-entry" bindtap="onOpenAlbum">本期专辑 <text>›</text></view><view class="actions"><view bindtap="onFav"><text>{{item.fav?'♥':'♡'}}</text><text>{{item.fav?'已收藏':'收藏'}}</text></view><button open-type="share"><text>↗</text><text>分享</text></button><view bindtap="onGoHome"><text>▦</text><text>更多壁纸</text></view><view bindtap="onRetouch"><text>✦</text><text>用这张修图</text></view></view><view class="save-btn {{saving?'disabled':''}}" bindtap="onSave">{{saving?'保存中…':'保存壁纸'}}</view><view class="save-tip">保存到相册后设为壁纸</view><view wx:if="{{related.length}}" class="related-title">更多同款</view><scroll-view wx:if="{{related.length}}" scroll-x class="related"><view wx:for="{{related}}" wx:key="id" data-id="{{item.id}}" bindtap="onRelated"><image src="{{item.thumb}}" mode="aspectFill"/></view></scroll-view></view></view><view wx:else class="missing" bindtap="onGoHome">这张壁纸找不到了，返回精选看看</view>
+<view wx:if="{{item}}" class="page">
+  <view class="topbar" style="padding-top:{{statusBarHeight+12}}px">
+    <view class="round" bindtap="onBack">‹</view><button class="round share" open-type="share">↗</button>
+  </view>
+  <view class="content">
+    <view class="photo"><image src="{{item.full}}" mode="aspectFill" bindload="onImgLoad" binderror="onImgError"/><view wx:if="{{imgError}}" bindtap="onRetryImg" class="retry">点击重试</view></view>
+    <view class="title">{{item.title}}</view>
+    <view class="chips" style="flex-wrap:wrap">
+      <view wx:for="{{item.tags}}" wx:for-item="tag" wx:key="*this" class="chip" data-tag="{{tag}}" bindtap="onTag">{{tag}}</view>
+      <view wx:if="{{item.date && (item.albumId || item.album_id)}}" class="chip" bindtap="onOpenAlbum">{{item.date}}</view>
+    </view>
+    <view wx:if="{{item.albumId || item.album_id}}" class="album-entry" bindtap="onOpenAlbum">本期专辑 <text>›</text></view>
+    <view wx:if="{{item.pairMate}}" class="album-entry" data-id="{{item.pairMate.id}}" bindtap="onRelated">天生一对 · 看另一张 <image src="{{item.pairMate.thumb}}" mode="aspectFill" style="width:70rpx;height:70rpx;border-radius:8rpx" /></view>
+    <view class="actions">
+      <view bindtap="onFav"><text>{{item.fav?'♥':'♡'}}</text><text>{{item.fav?'已收藏':'收藏'}}</text></view>
+      <button open-type="share"><text>↗</text><text>分享</text></button>
+      <view bindtap="onGoHome"><text>▦</text><text>更多壁纸</text></view>
+      <view bindtap="onRetouch"><text>✦</text><text>用这张修图</text></view>
+    </view>
+    <view class="save-btn {{saving?'disabled':''}}" bindtap="onSave">{{saving?'保存中…':'保存壁纸'}}</view>
+    <view class="save-tip">保存到相册后设为壁纸</view>
+    <view wx:if="{{related.length}}" class="related-title">更多同款</view>
+    <scroll-view wx:if="{{related.length}}" scroll-x class="related"><view wx:for="{{related}}" wx:key="id" data-id="{{item.id}}" bindtap="onRelated"><image src="{{item.thumb}}" mode="aspectFill"/></view></scroll-view>
+  </view>
+</view>
+<view wx:else class="missing" bindtap="onGoHome">这张壁纸找不到了，返回精选看看</view>
